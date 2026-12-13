@@ -1,209 +1,370 @@
-ROOT="/Users/sinhlv/M4-Film-Lab"
-ASSETS="$ROOT/assets/M4-training-assets"
+========== run.py ==========
+"""Small Agent entry points; no camera control, GUI or automatic publication."""
+from pathlib import Path
+import argparse
+import json
+import sys
+import time
 
-echo "===== RUNTIME FILES ====="
-find "$ASSETS/_runtime" -type f -exec ls -lh {} \;
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE/'source'))
 
-echo
-echo "===== SONY EDIT CANDIDATES ====="
-find "$ROOT" -type f \
-  \( -iname '*sony*edit*' -o -iname '*edit*.exe' \) \
-  -not -path '*/.git/*' 2>/dev/null
 
-echo
-echo "===== SRSETTINGS CANDIDATES ====="
-find "$ROOT" -type f \
-  -iname 'srsettings*.tbl' \
-  -not -path '*/.git/*' 2>/dev/null
-===== RUNTIME FILES =====
--rw-------  1 sinhlv  staff    72K Dec 12 22:16 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/table-cache/lm16_4628af6132f3a6763f823c36679793c4.npy
--rw-------  1 sinhlv  staff   128K Dec 12 22:16 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/table-cache/ygamma_db9908dc78fbe7aa2820b1a06c053eff.npy
--rw-------  1 sinhlv  staff   128K Dec 12 22:16 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/table-cache/maingamma_2418d196256a0f69a7e549e6627f32fd.npy
--rw-r--r--@ 1 sinhlv  staff   9.1K Dec 12 22:14 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/build_color_table.py
--rw-r--r--  1 sinhlv  staff   5.7K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/edit_binary.py
--rw-r--r--  1 sinhlv  staff   1.3K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/metal_sscs.py
--rw-r--r--  1 sinhlv  staff    35K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_render.py
--rw-r--r--@ 1 sinhlv  staff   6.5K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_effect.py.macos.bak
--rw-r--r--  1 sinhlv  staff    15K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_frontend.py
--rw-r--r--  1 sinhlv  staff   6.5K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_shade.py
--rw-r--r--  1 sinhlv  staff    12K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_look.py
--rw-r--r--  1 sinhlv  staff   1.8K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/metal_rawnr.py
--rw-r--r--  1 sinhlv  staff   5.7K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/decode_780f.py
--rw-r--r--  1 sinhlv  staff   4.7K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_sscs.py
--rw-r--r--  1 sinhlv  staff   4.9K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_ycc.py
--rw-r--r--  1 sinhlv  staff   6.7K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/metal_itp.py
--rw-r--r--  1 sinhlv  staff   2.1K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/metal_geo.py
--rw-r--r--  1 sinhlv  staff   7.1K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_tonecurve.py
--rw-r--r--  1 sinhlv  staff    21K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/metal_look.py
--rw-r--r--  1 sinhlv  staff   4.2K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_export.py
--rw-r--r--  1 sinhlv  staff    67K Dec 12 22:03 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_itp.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff   5.8K Dec 12 22:03 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_export.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff   9.7K Dec 12 22:15 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_sscs.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    10K Dec 12 22:15 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_ycc.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    43K Dec 12 22:15 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_render.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    41K Dec 12 22:03 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_marble.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff   9.8K Dec 12 22:03 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/decoder_params.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff   6.8K Dec 12 22:03 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sr2.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    19K Dec 12 22:03 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_lens.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    20K Dec 12 22:03 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_look.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    11K Dec 12 22:15 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_shade.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    48K Dec 12 22:15 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_ycc_stages.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff   4.6K Dec 12 22:15 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/table_cache.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    25K Dec 12 22:03 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_frontend.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    12K Dec 12 22:15 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_effect.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    12K Dec 12 22:15 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_tonecurve.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    28K Dec 12 22:03 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_dro.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    26K Dec 12 22:03 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_decode.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    16K Dec 12 22:15 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/build_color_table.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff   4.1K Dec 12 22:03 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/arw_looks.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    27K Dec 12 22:03 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_detail.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff   8.8K Dec 12 22:15 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/arw_raw.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff   8.2K Dec 12 22:15 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/decode_780f.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    14K Dec 12 22:15 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/sony_rawnr.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    55K Dec 12 22:03 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/fused_rust.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    13K Dec 12 22:03 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/develop_settings.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff   7.1K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__/edit_binary.cpython-312.pyc
--rw-r--r--  1 sinhlv  staff    15K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_dro.py
--rw-r--r--  1 sinhlv  staff   8.0K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_rawnr.py
--rw-r--r--  1 sinhlv  staff   3.7K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sr2.py
--rw-r--r--  1 sinhlv  staff    29K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/fused_rust.py
--rw-r--r--  1 sinhlv  staff    11K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_lens.py
--rw-r--r--  1 sinhlv  staff    36K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_itp.py
--rw-r--r--  1 sinhlv  staff    24K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_marble.py
--rw-r--r--  1 sinhlv  staff   6.8K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/decoder_params.py
--rw-r--r--@ 1 sinhlv  staff    26K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_ycc_stages.py.macos.bak
--rw-r--r--  1 sinhlv  staff   2.4K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/metal_dro.py
--rw-r--r--  1 sinhlv  staff    15K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_detail.py
--rw-r--r--  1 sinhlv  staff   2.0K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/arw_looks.py
--rw-r--r--  1 sinhlv  staff   5.2K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/arw_raw.py
--rw-r--r--  1 sinhlv  staff    20K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_decode.py
--rw-r--r--@ 1 sinhlv  staff    26K Dec 12 22:14 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_ycc_stages.py
--rw-r--r--  1 sinhlv  staff    10K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/develop_settings.py
--rw-r--r--@ 1 sinhlv  staff   9.1K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/build_color_table.py.macos.bak
--rw-r--r--  1 sinhlv  staff   2.5K Dec 12 21:44 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/table_cache.py
--rw-r--r--@ 1 sinhlv  staff   6.5K Dec 12 22:14 /Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/sony_effect.py
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action',choices=['doctor','render-chart','render','fit-chart'])
+    parser.add_argument('--assets',required=True,type=Path)
+    parser.add_argument('--sony-edit',type=Path,help='Locally supplied supported Edit Mach-O universal binary')
+    parser.add_argument('--srsettings',type=Path,help='Locally supplied srsettings0000.tbl')
+    parser.add_argument('--device',default='auto',choices=['auto','cpu','cuda'])
+    parser.add_argument('--native',type=Path,help='Validated camera-look v2 seed/candidate JSON')
+    parser.add_argument('--raw',type=Path)
+    targets=parser.add_mutually_exclusive_group()
+    targets.add_argument('--film',help='Bundled Fuji target key; defaults to CC when no TIFF is supplied')
+    targets.add_argument('--target-tiff',type=Path,help='User-exported RGB16 sRGB dense chart')
+    parser.add_argument('--assume-srgb',action='store_true',help='Confirm sRGB for a target TIFF without an ICC profile')
+    parser.add_argument('--target-notes',default='',help='Editor, LUT, input space, WB and exposure recipe')
+    parser.add_argument('--qualification',choices=['per-colour','aggregate'],default='per-colour',
+                        help='Chart gate: every colour protected, or lower mean with non-increasing P95')
+    parser.add_argument('--output',type=Path)
+    parser.add_argument('--steps',type=int,default=1800)
+    parser.add_argument('--trust',type=int,default=16)
+    parser.add_argument('--name',default='My look')
+    parser.add_argument('--roi',type=int,nargs=4,metavar=('X','Y','W','H'))
+    args=parser.parse_args()
+    if (args.target_tiff or args.film) and args.action not in ('render-chart','fit-chart'):
+        parser.error('Target options apply to render-chart and fit-chart')
+    if (args.assume_srgb or args.target_notes) and args.target_tiff is None:
+        parser.error('--assume-srgb and --target-notes require --target-tiff')
+    if args.steps < 1 or args.trust < 0:
+        parser.error('--steps must be positive and --trust must be non-negative')
+    import numpy as np
+    import torch
+    if args.device=='auto':args.device='cuda'if torch.cuda.is_available()else'cpu'
+    import support as w
+    from camera_model import CameraModel
+    model=CameraModel(args.assets,args.sony_edit,args.srsettings,args.device)
+    if args.action=='doctor':
+        print(json.dumps(dict(ready=True,identity=model.identity,assets=str(model.assets),
+                              device=args.device,camera_access=False),ensure_ascii=False,indent=2))
+        return
+    if args.native is None or args.output is None:
+        parser.error('Supply --native and a new --output directory')
+    out=args.output.resolve()
+    if out.exists():
+        parser.error('Choose a new output directory; previous results are retained')
+    native=w.fmt.parse(args.native.read_bytes());model.check_defaults(native)
+    started=time.monotonic()
+    if args.action in ('render-chart','fit-chart'):
+        from evaluation import metrics
+        dataset=w.read(model.assets/'charts/dataset.json')
+        if args.target_tiff is not None:
+            from chart_target import load_tiff
+            try:
+                target,target_info=load_tiff(args.target_tiff,dataset,assume_srgb=args.assume_srgb)
+            except (ValueError, OSError) as error:
+                parser.error(str(error))
+            target_info['recipe_notes']=args.target_notes
+        else:
+            film=args.film or 'CC'
+            target_path=model.assets/'charts/fuji_targets.npz'
+            with np.load(target_path,allow_pickle=False)as z:
+                if film not in z:parser.error('Film not in target dataset: '+film)
+                target=z[film].copy()
+            target_info=dict(kind='bundled-fuji',film=film,file=w.pin(target_path))
+        out.mkdir(parents=True)
+        w.save(out/'target.json',target_info)
+        native16=model.chart_native(native)
+        if args.action=='fit-chart':
+            from fit_grid import fit
+            result=fit(model,native,native16,target,out,name=args.name,steps=args.steps,trust=args.trust,
+                       qualification=args.qualification,new_identity=args.target_tiff is not None)
+        else:
+            prediction=model.sample(native16,model.bake(native))
+            with np.load(model.assets/'charts/sony_input.npz',allow_pickle=False)as z:kinds=z['kind'].copy()
+            result,de=metrics(prediction,target,kinds)
+            np.savez_compressed(out/'samples.npz',prediction=prediction,target=target,deltaE00=de,kinds=kinds)
+            w.save(out/'metrics.json',result)
+        result.update(native=w.pin(args.native),model=w.pin(model.path),dataset_id=dataset['dataset_id'],target=target_info,
+                      seconds_total=time.monotonic()-started,physical_camera_test=False)
+        w.save(out/'receipt.json',result)
+    else:
+        if args.raw is None:parser.error('Supply --raw')
+        out.mkdir(parents=True)
+        import native_frontend as E
+        result=E.decode(args.raw,native,out/'native.tif',dict(identity=model.identity),roi=args.roi)
+        import tifffile
+        image=tifffile.memmap(out/'native.tif')
+        table=model.bake(native)
+        from PIL import ImageCms
+        icc=ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()
+        target=tifffile.memmap(out/'render.tif',shape=image.shape,dtype='<u2',photometric='rgb',metadata=None,
+                              extratags=[(34675,'B',len(icc),icc,False)])
+        for y in range(0,len(image),128):
+            block=image[y:y+128]
+            target[y:y+128]=model.sample(block.reshape(-1,3),table).reshape(block.shape)
+        target.flush()
+        result.update(raw=w.pin(args.raw),native=w.pin(args.native),model=w.pin(model.path),
+                      seconds_total=time.monotonic()-started,output=w.pin(out/'render.tif'))
+        w.save(out/'receipt.json',result)
+    print(json.dumps(dict(output=str(out),action=args.action,seconds=round(time.monotonic()-started,3),
+                          physical_camera_test=False),ensure_ascii=False))
 
-===== SONY EDIT CANDIDATES =====
 
-===== SRSETTINGS CANDIDATES =====
-/Users/sinhlv/M4-Film-Lab/sony/srsettings0000.tbl
-❯ ASSETS="/Users/sinhlv/M4-Film-Lab/assets/M4-training-assets"
+if __name__=='__main__':main()
 
-echo "===== ASSET README ====="
-cat "$ASSETS/README.md"
+========== camera_model.py ==========
+"""Frozen M4 forward model: explicit native frontend, bridge and signed7 NN.
 
-echo
-echo "===== ASSET MANIFEST ====="
-cat "$ASSETS/manifest.json"
-===== ASSET README =====
-# M4 LUT 训练模型与大色卡素材
+The trained camera response is fixed. Optimizers change native JSON parameters.
+This implementation does not require a running Sony application or a camera.
+"""
+from pathlib import Path
+import ctypes as C
+import hashlib
+import os
+import sys
+import numpy as np
+import torch
+import support as w
+import pixel_bridge
+from response_network import Response
 
-配合 sony-a7m4-custom-firmware 仓库 training 目录及 AI Agent 执行指南使用。
+torch.set_num_threads(1)
+torch.backends.cuda.matmul.allow_tf32 = False
 
-包含冻结 M4 桥接／响应权重、模型参考、Sony ARW／富士 RAF／DNG 合成大色卡，以及12款既有富士目标的逐块采样。目标采样是原TIFF既定位置的float64均值，完整TIFF不在此附件。CC为受控as-shot目标，其它11款的历史WB状态见 charts/dataset.json。
 
-相机响应模型冻结；通过改变相机原生JSON训练新滤镜，不为每款风格重训相机模型。Sony程序和常量由使用者自行提供，未打包；不包含私人实拍照片或15款成品滤镜包。
+class CameraModel:
+    def __init__(self, assets, sony_edit=None, srsettings=None, device='cuda'):
+        self.assets = Path(assets).resolve()
+        self.device = device
+        self.path = self.assets / 'models/forward_model.json'
+        contract = w.read(self.path)
+        if contract.get('schema') != 'm4-camera-forward/2' or contract.get('backend') != 'edit-explicit':
+            raise ValueError('Expected the supplied explicit M4 model')
+        supplied = {'external:sony-edit': sony_edit or os.environ.get('SONY_EDIT_BINARY'),
+                    'external:srsettings': srsettings or os.environ.get('M4_SRSETTINGS')}
+        for key, row in contract['sources'].items():
+            path = row['path']
+            if path.startswith('external:'):
+                if not supplied[path]:
+                    raise FileNotFoundError('Supply local file for ' + path)
+                row['path'] = str(Path(supplied[path]).resolve())
+            elif path.startswith('code:'):
+                row['path'] = str((w.HERE / path[5:]).resolve())
+            else:
+                row['path'] = str((self.path.parent / path).resolve())
+            w.checked(row)
+        self.contract = contract
+        self.bridge_path = Path(contract['sources']['camera_bridge']['path'])
+        bridge = w.read(self.bridge_path)
+        for row in bridge['sources'].values():
+            row['path'] = str((self.bridge_path.parent / row['path']).resolve())
+            w.checked(row)
+        sources = bridge['sources']
+        self.anchor = w.fmt.parse(Path(sources['anchor_native']['path']).read_bytes())
+        self.calibration = w.read(sources['color_bridge']['path'])
+        self.grid_model = w.read(sources['grid_response']['path'])['model']
+        self.anchor_grid = np.asarray(self.anchor['parameters']['grid']['photo']).reshape(3,5,9,9)
+        checkpoint = torch.load(contract['sources']['grid_weights']['path'], map_location='cpu', weights_only=True)
+        self.response = Response(checkpoint['seed'], checkpoint['width'])
+        self.response.load_state_dict(checkpoint['state'])
+        self.response.to(device).eval().requires_grad_(False)
+        self.identity = self.configure()
 
-大色卡研究来源：Hearts-Ace/sony-a7r5-custom-firmware。特别感谢作者Hearts-Ace对训练方法的大力支持。Sony原生前段采用751K/sony-look-bridge的MIT实现；源码和许可在项目training/third_party中。素材的上游归属保持，不将本说明作为Sony软件再许可。
+    def configure(self):
+        manifest = w.read(self.contract['sources']['upstream_manifest']['path'])
+        upstream = w.HERE.parent / 'third_party'
+        # Patch Windows libm paths in a writable per-run copy, retaining MIT source.
+        runtime = Path(os.environ.get('M4_TRAINING_CACHE', self.assets/'_runtime')) / 'sonylook'
+        runtime.mkdir(parents=True, exist_ok=True)
+        patched = []
+        for row in manifest['files']:
+            source = upstream / row['path']
+            w.checked(dict(row, path=str(source)))
+            text = source.read_text('utf8')
+            if os.name == 'nt' and '/usr/lib/libSystem.B.dylib' in text:
+                text = text.replace('/usr/lib/libSystem.B.dylib', 'ucrtbase.dll')
+                patched.append(row['path'])
+            elif sys.platform.startswith('linux') and '/usr/lib/libSystem.B.dylib' in text:
+                text = text.replace('/usr/lib/libSystem.B.dylib', 'libm.so.6')
+                patched.append(row['path'])
+            target = runtime / source.name
+            if not target.exists() or target.read_text('utf8') != text:
+                target.write_text(text, encoding='utf8', newline='\n')
+        os.environ['SONY_EDIT_BINARY'] = self.contract['sources']['edit_constants']['path']
+        os.environ['SONY_EDIT_RESOURCES'] = str(Path(self.contract['sources']['srsettings']['path']).parent)
+        os.environ['SONYLOOK_CACHE_DIR'] = str(runtime.parent/'table-cache')
+        sys.path.insert(0, str(runtime))
+        w.raw_module()
+        import edit_binary
+        actual = hashlib.sha256(edit_binary.arm64_slice()).hexdigest()
+        if actual != self.contract['edit_arm64_sha256']:
+            raise ValueError('Unsupported Edit ARM64 slice')
+        return dict(upstream_commit=manifest['commit'], edit_arm64_sha256=actual,
+                    model_math_contract=self.contract['original_math_contract_sha256'],
+                    platform_patches=patched, running_Sony_process=False, camera_access=False)
 
-manifest.json给出每个实际附件文件的SHA-256，公开下载入口以项目Releases为准。运行时生成的_runtime缓存不属于附件。
+    def forward(self, rgb, grid):
+        """Differentiable post-native operator; RGB in 0..255, grid in native units."""
+        rgb = torch.as_tensor(rgb, dtype=torch.float64, device=self.device)
+        zero = torch.zeros((3,5,9,9), dtype=rgb.dtype, device=rgb.device)
+        base = pixel_bridge.torch_transform(rgb, zero, self.grid_model, self.calibration,
+                                           self.anchor_grid).to(torch.float32)
+        grid = torch.as_tensor(grid, dtype=torch.float32, device=rgb.device).reshape(1,3,5,9,9)
+        return self.response(base[None], grid)[0][0]
 
-===== ASSET MANIFEST =====
-{
-  "schema": "m4-training-assets/1",
-  "files": [
-    {
-      "path": "models/bridge/anchor.json",
-      "bytes": 23698,
-      "sha256": "0ace626d1dc69876ac297e60a195151261b73830a50e775a67e787391f360ee0"
-    },
-    {
-      "path": "models/bridge/color_bridge.json",
-      "bytes": 238528,
-      "sha256": "9eec925b60f4c144c5b889ae24cffda776694827cc9de000a503e783e00cf300"
-    },
-    {
-      "path": "models/bridge/forward_model.json",
-      "bytes": 802,
-      "sha256": "db0e75d5dc07ca3427cd27af3fa518f5512c77c0849ed47650959d2f27bb7c6d"
-    },
-    {
-      "path": "models/bridge/grid_response.json",
-      "bytes": 94795,
-      "sha256": "0a81e40ae21474ceab1c8ba7974d053963a8f56e18e0ec84e33a86f1d5dad047"
-    },
-    {
-      "path": "models/forward_model.json",
-      "bytes": 2108,
-      "sha256": "0aa72749b2835e16a5eb537656b7eccf377ea7933e1682cb43663fc2baa40578"
-    },
-    {
-      "path": "models/grid_response.pt",
-      "bytes": 47993,
-      "sha256": "5ee40982e75a42ebd5acd201d6a239208d5d00fb28486b1aad026ed3cee6cf2f"
-    },
-    {
-      "path": "charts/dataset.json",
-      "bytes": 7202,
-      "sha256": "e89298a72782531de3f770fc1655db3c131a99438d5262d14be78a1fe7b8802d"
-    },
-    {
-      "path": "charts/design_pairs.npz",
-      "bytes": 5907687,
-      "sha256": "ff89b472e8a71686bd4ff3d2e3e3fcb1886841a0e39ede91a1878df13310eb53"
-    },
-    {
-      "path": "charts/fuji_targets.npz",
-      "bytes": 17412468,
-      "sha256": "01715e41a49ea2de42c3e0f1b84766ace83e8a6f27dccd58c344bc934501930b"
-    },
-    {
-      "path": "charts/GFX100SII-v4.5-100MP-5300K.RAF",
-      "bytes": 210977920,
-      "sha256": "fd31efd39ed671e39891984ee0f9c56933599d52764a77138c905166cbb8dcda"
-    },
-    {
-      "path": "charts/SONY-v4.5-100MP-5300K.ARW",
-      "bytes": 101487354,
-      "sha256": "45455a7c46d7aa2454e73a67c32b01a29a13739d203e54ed24592a451fd48bd6"
-    },
-    {
-      "path": "charts/SONY-v4.5-100MP-5300K.DNG",
-      "bytes": 203514816,
-      "sha256": "0b9ea8efa0c67f7584409473d959da04716ae469441661955a8a30ab934026b1"
-    },
-    {
-      "path": "charts/sony_input.npz",
-      "bytes": 3567692,
-      "sha256": "f4bf962c2a142d23e64a6b0886325b5f7779336c13fa191b4353c47fb2134f7d"
-    },
-    {
-      "path": "README.md",
-      "bytes": 1127,
-      "sha256": "f09b473bd3354c24d6bae6e694580f4eed2552881a3590c644fcfe30fe3d7753"
-    }
-  ],
-  "bytes": 543284190,
-  "source_repository": "https://github.com/Erlla/sony-a7m4-custom-firmware",
-  "source_required": "training/",
-  "private_camera_photographs": false,
-  "Sony_binaries_or_constants_included": false,
-  "finished_look_pack_included": false,
-  "model_frozen": true,
-  "chart_ARW_SHA256": "45455a7c46d7aa2454e73a67c32b01a29a13739d203e54ed24592a451fd48bd6"
-}
-❯ cd /Users/sinhlv/M4-Film-Lab
+    def bake(self, native, size=129):
+        """The formal table keeps the established node order and 32768 chunk size."""
+        grid = np.asarray(native['parameters']['grid']['photo']).reshape(3,5,9,9)
+        axis = np.linspace(0,255,size)
+        samples = np.stack(np.meshgrid(axis,axis,axis,indexing='ij'),-1).reshape(-1,3)
+        table = np.empty_like(samples)
+        with torch.no_grad():
+            for start in range(0,len(samples),32768):
+                table[start:start+32768] = self.forward(samples[start:start+32768],grid).cpu().numpy()
+        return table.reshape(size,size,size,3)
 
-shasum -a 256 \
-  assets/M4-training-assets/models/grid_response.pt \
-  assets/M4-training-assets/models/bridge/forward_model.json \
-  assets/M4-training-assets/models/bridge/anchor.json \
-  assets/M4-training-assets/models/bridge/color_bridge.json \
-  assets/M4-training-assets/models/bridge/grid_response.json \
-  workspace/sony-a7m4-custom-firmware/training/source/response_network.py
-5ee40982e75a42ebd5acd201d6a239208d5d00fb28486b1aad026ed3cee6cf2f  assets/M4-training-assets/models/grid_response.pt
-db0e75d5dc07ca3427cd27af3fa518f5512c77c0849ed47650959d2f27bb7c6d  assets/M4-training-assets/models/bridge/forward_model.json
-0ace626d1dc69876ac297e60a195151261b73830a50e775a67e787391f360ee0  assets/M4-training-assets/models/bridge/anchor.json
-9eec925b60f4c144c5b889ae24cffda776694827cc9de000a503e783e00cf300  assets/M4-training-assets/models/bridge/color_bridge.json
-0a81e40ae21474ceab1c8ba7974d053963a8f56e18e0ec84e33a86f1d5dad047  assets/M4-training-assets/models/bridge/grid_response.json
-5cfa723addf7f4fec2b828d3cd94f6375ba2b691da23c9fbb44a049568c8b75d  workspace/sony-a7m4-custom-firmware/training/source/response_network.py
+    def sample(self, native16, table):
+        """Formal RGB16 output. CPU and the retained CUDA kernel use float64."""
+        values = np.ascontiguousarray(native16,dtype='<u2').reshape(-1,3)
+        if self.device.startswith('cuda'):
+            import cuda_pixels
+            if cuda_pixels.compiler_path() is None:
+                raise RuntimeError('Formal CUDA RGB16 replay requires CUDA Toolkit/NVRTC; use --device cpu otherwise')
+            runtime = cuda_pixels.runtime()
+            out = np.empty_like(values)
+            with runtime.buffers() as alloc:
+                args = [alloc(values),alloc(size=out.nbytes),C.c_int(len(values)),C.c_int(len(table)),
+                        alloc(np.asarray(table,np.float64))]
+                runtime.launch('render_color',len(values),args)
+                runtime.check(runtime.driver.cuMemcpyDtoH_v2(out.ctypes.data,args[1],out.nbytes))
+            return out
+        pos=values.astype(np.float64)*(len(table)-1)/65535
+        low=np.minimum(pos.astype(int),len(table)-2); fraction=pos-low
+        out=np.zeros(values.shape,np.float64)
+        for corner in np.ndindex(2,2,2):
+            c=np.asarray(corner); at=low+c
+            weight=np.prod(np.where(c,fraction,1-fraction),axis=1)
+            out+=weight[:,None]*table[at[:,0],at[:,1],at[:,2]]
+        return np.rint(np.clip(out,0,255)*257).astype(np.uint16)
+
+    def chart_native(self, native):
+        """Actual Sony ARW CFA-derived interiors; design RGB is never the input."""
+        dataset=w.read(self.assets/'charts/dataset.json')
+        raw=self.assets/dataset['raw_files']['arw']['path']
+        w.checked(dict(dataset['raw_files']['arw'],path=str(raw)))
+        inputs=np.load(self.assets/'charts/sony_input.npz',allow_pickle=False)
+        import native_frontend as E
+        import sony_render as R
+        with E.selected_record(raw,native,'endpoint0-legacy','fixed'):
+            look=R.Look('Standard',R.load_looks(str(raw)),fade=0,use_rust=False)
+            result=look.render(inputs['front'][:,None,:],pointwise=True,
+                               sscs=dataset['captured_context']['sscs'],strip=0)[:,0]
+        return result.astype(np.uint16)<<2
+
+    def check_defaults(self,native):
+        if native['defaults'] != self.anchor['defaults']:
+            raise ValueError('This model requires the calibrated menu defaults; independent slider mapping is not qualified')
+
+========== NATIVE PARAMETER REFERENCES ==========
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:8:import effective_native
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:15:def selected_tags(raw, native=None, mapping='endpoint0-legacy', wb_mode='fixed'):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:18:    receipt = dict(matrix_mapping='selected-ARW', gamma_mapping='selected-ARW')
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:19:    if native is None:
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:21:    payload = edit_bridge.photo_payloads(native)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:23:        fields = effective_native.cc1.decode_sr2_fields(sr2_entries(raw))
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:24:        context = effective_native.fixed_context(fields, wb_mode)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:25:        matrices = effective_native.matrix_payloads(native, context)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:26:        payload.update({key: matrices[key] for key in ('matrix96', 'matrix9')})
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:27:        receipt['matrix_mapping'] = matrices['mapping']
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:31:        raise ValueError('Unknown native mapping')
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:35:                             ('0x7805', payload['gamma_axis'], '<128i'),
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:36:                             ('0x7806', payload['gamma'], '<128i')):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:40:    receipt.update(gamma_mapping='photo context6, explicit knot axis and values',
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:41:                   coefficients='B/A1/A2 plus captured SR2 7848 weights, int16/Q10 selection',
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:47:def selected_record(raw, native, mapping, wb_mode):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:52:    tags, receipt = selected_tags(raw, native, mapping, wb_mode)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:72:def decode(raw, native, output, model, mapping='endpoint0-legacy', wb_mode='fixed', roi=None):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:84:        with selected_record(raw, native, mapping, wb_mode) as adapter:
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:93:    return dict(schema='m4-explicit-native-render/1', identity=identity, adapter=adapter,
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/host_grid.py:3:def sample_torch(grid, coordinates):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/host_grid.py:13:        result = result + weight[:, None] * grid[:, index[:, 0], index[:, 1], index[:, 2]].T
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/support.py:9:import native_codec as native
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/grid_base.py:2:import grid_math as gr
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/edit_bridge.py:7:    p = value['parameters']['photo']
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/edit_bridge.py:8:    terms = np.asarray(p['matrices']['values'][0], dtype=np.int64)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/edit_bridge.py:15:    matrix9 = struct.pack('<9h', *w.native.expand_matrix(terms[0].tolist(), [1024] * 3))
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/edit_bridge.py:16:    decoded_gamma = w.native.decode_gamma(bytes(p['gamma']['records'][6]))
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/edit_bridge.py:17:    gamma = decoded_gamma['y']
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/edit_bridge.py:18:    axis = w.native.gamma_x(decoded_gamma['divisions'])
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/edit_bridge.py:20:    for tag, vals in zip((0x7842, 0x7844, 0x7845), p['coefficients']['values']):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/edit_bridge.py:24:                gamma=struct.pack('<128i', *[2 * y for y in gamma[:127]], 2 * gamma[-1]),
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/edit_bridge.py:25:                gamma_axis=struct.pack('<128i', *[32 * x for x in axis[:127]], 32 * axis[-1]), cc=cc)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:1:"""Frozen M4 forward model: explicit native frontend, bridge and signed7 NN.
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:3:The trained camera response is fixed. Optimizers change native JSON parameters.
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:49:        self.anchor = w.fmt.parse(Path(sources['anchor_native']['path']).read_bytes())
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:51:        self.grid_model = w.read(sources['grid_response']['path'])['model']
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:52:        self.anchor_grid = np.asarray(self.anchor['parameters']['grid']['photo']).reshape(3,5,9,9)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:53:        checkpoint = torch.load(contract['sources']['grid_weights']['path'], map_location='cpu', weights_only=True)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:92:    def forward(self, rgb, grid):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:93:        """Differentiable post-native operator; RGB in 0..255, grid in native units."""
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:96:        base = pixel_bridge.torch_transform(rgb, zero, self.grid_model, self.calibration,
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:97:                                           self.anchor_grid).to(torch.float32)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:98:        grid = torch.as_tensor(grid, dtype=torch.float32, device=rgb.device).reshape(1,3,5,9,9)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:99:        return self.response(base[None], grid)[0][0]
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:101:    def bake(self, native, size=129):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:103:        grid = np.asarray(native['parameters']['grid']['photo']).reshape(3,5,9,9)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:105:        samples = np.stack(np.meshgrid(axis,axis,axis,indexing='ij'),-1).reshape(-1,3)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:109:                table[start:start+32768] = self.forward(samples[start:start+32768],grid).cpu().numpy()
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:112:    def sample(self, native16, table):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:114:        values = np.ascontiguousarray(native16,dtype='<u2').reshape(-1,3)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:136:    def chart_native(self, native):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:142:        import native_frontend as E
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:144:        with E.selected_record(raw,native,'endpoint0-legacy','fixed'):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:150:    def check_defaults(self,native):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:151:        if native['defaults'] != self.anchor['defaults']:
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/integer_search.py:1:"""Signed MILP with separate native trust radius and real photo/live capacity."""
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/integer_search.py:46:                nonzero_coefficients=int(matrix.nnz), variables=len(c), native_radius=1,
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/integer_search.py:47:                scope='Dense and post-grid criteria only; all native spatial gates remain unknown')
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/effective_native.py:23:def matrix_payloads(native,context):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/effective_native.py:25:    family=np.asarray(native['parameters']['photo']['matrices']['values'],dtype=np.int64)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/effective_native.py:29:    matrices=np.asarray([[w.native.expand_matrix(group.tolist(),[1024]*3) for group in endpoint] for endpoint in family],dtype=np.int64)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/effective_native.py:30:    mixed=matrices[0] if same else matrices[0]+nearest((matrices[1]-matrices[0])*1348)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/response_network.py:10:        self.gains=nn.Parameter(torch.tensor(seed_model['gains_native_to_RGB'],dtype=torch.float32))
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/response_network.py:15:    def forward(self,x,grid,training_clip=False):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/response_network.py:23:        g=F.grid_sample(grid,sample,mode='bilinear',padding_mode='border',align_corners=True)[:,:,0,0,:].transpose(1,2)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_family.py:1:"""116 native directions: twelve frozen-reference Gamma bumps,96 matrix terms,eight CC1 bases."""
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_family.py:12:    if d.shape!=(116,)or not np.isfinite(d).all():raise ValueError('Expected116 finite native coordinates')
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_family.py:15:        p=value['parameters'][branch];original=base['parameters'][branch]
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_family.py:16:        m=np.asarray(original['matrices']['values'],int)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_family.py:17:        p['matrices']['values']=(m+np.rint(d[12:108].reshape(16,6)*24).astype(int)[None]).tolist()
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_family.py:18:        coefficients=np.asarray(original['coefficients']['values'],int)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_family.py:19:        coefficients[0]+=np.rint(d[108:]*8).astype(int);p['coefficients']['values']=coefficients.tolist()
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_family.py:20:        for index,raw in enumerate(original['gamma']['records']):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_family.py:21:            gamma=w.native.decode_gamma(bytes(raw));y=np.asarray(gamma['y'],float)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_family.py:29:            gamma['y']=warped.tolist();p['gamma']['records'][index]=list(w.native.encode_gamma(gamma))
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_family.py:40:    raise ValueError('No valid monotone native point in the requested step')
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/pixel_bridge.py:2:import grid_base as gf
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/pixel_bridge.py:3:import host_grid
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/pixel_bridge.py:17:def torch_transform(rgb, grid, grid_model, calibration=None, anchor_grid=None):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/pixel_bridge.py:20:    Continuous grid proposals are allowed here. Final render/export consumes
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/pixel_bridge.py:21:    the integer native JSON and must be evaluated again after quantization.
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/pixel_bridge.py:26:    base=grid_model.get('base',grid_model);design=x/127.5-1
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/pixel_bridge.py:36:    grid=tensor(grid)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/pixel_bridge.py:37:    anchor=torch.zeros_like(grid) if anchor_grid is None else tensor(anchor_grid)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/pixel_bridge.py:38:    amplitude=host_grid.sample_torch(grid,coords)-host_grid.sample_torch(anchor,coords)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/pixel_bridge.py:40:    if grid_model.get('schema')=='m4-full-pixel-grid/1':
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/pixel_bridge.py:42:        if grid_model['degree']==2:
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/pixel_bridge.py:45:        shift=shift+feature@tensor(grid_model['weights'])
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/bridge_network.py:2:import grid_math as gr
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/fit_grid.py:1:"""Agent-callable grid proposal and exact integer verification.
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/fit_grid.py:22:def interpolated_proposal(model, native16, grid, chunk=32768):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/fit_grid.py:24:    pos=np.asarray(native16,dtype=float).reshape(-1,3)*(128/65535)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/fit_grid.py:33:    values=torch.cat([model.forward(coords[i:i+chunk],grid)for i in range(0,len(coords),chunk)]).to(torch.float64)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/fit_grid.py:39:def propose(model, seed, native16, target, *, steps=1800, trust=16, sample_limit=8192, random_seed=1701):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/fit_grid.py:40:    """Adam/STE grid proposal with target-colour shadow and continuity penalties."""
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/fit_grid.py:45:    values=torch.tensor(np.asarray(seed['parameters']['grid']['photo']).reshape(3,5,9,9),
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/fit_grid.py:54:        rgb=interpolated_proposal(model,native16[ids],g)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/fit_grid.py:60:        # Native-axis second differences; do not project onto an old narrow grid.
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/fit_grid.py:70:def fit(model, seed, native16, target, output, *, name, steps=1800, trust=16, guard=True,

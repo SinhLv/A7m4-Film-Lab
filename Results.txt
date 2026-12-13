@@ -34,318 +34,287 @@ class FrozenTable:
             self.table[lo:lo+len(value)]=value.double()
         return self.table.reshape(129,129,129,3)
 
-===== CAMERA MODEL =====
-"""Frozen M4 forward model: explicit native frontend, bridge and signed7 NN.
-
-The trained camera response is fixed. Optimizers change native JSON parameters.
-This implementation does not require a running Sony application or a camera.
-"""
-from pathlib import Path
-import ctypes as C
-import hashlib
-import os
-import sys
-import numpy as np
-import torch
-import support as w
-import pixel_bridge
-from response_network import Response
-
-torch.set_num_threads(1)
-torch.backends.cuda.matmul.allow_tf32 = False
-
-
-class CameraModel:
-    def __init__(self, assets, sony_edit=None, srsettings=None, device='cuda'):
-        self.assets = Path(assets).resolve()
-        self.device = device
-        self.path = self.assets / 'models/forward_model.json'
-        contract = w.read(self.path)
-        if contract.get('schema') != 'm4-camera-forward/2' or contract.get('backend') != 'edit-explicit':
-            raise ValueError('Expected the supplied explicit M4 model')
-        supplied = {'external:sony-edit': sony_edit or os.environ.get('SONY_EDIT_BINARY'),
-                    'external:srsettings': srsettings or os.environ.get('M4_SRSETTINGS')}
-        for key, row in contract['sources'].items():
-            path = row['path']
-            if path.startswith('external:'):
-                if not supplied[path]:
-                    raise FileNotFoundError('Supply local file for ' + path)
-                row['path'] = str(Path(supplied[path]).resolve())
-            elif path.startswith('code:'):
-                row['path'] = str((w.HERE / path[5:]).resolve())
-            else:
-                row['path'] = str((self.path.parent / path).resolve())
-            w.checked(row)
-        self.contract = contract
-        self.bridge_path = Path(contract['sources']['camera_bridge']['path'])
-        bridge = w.read(self.bridge_path)
-        for row in bridge['sources'].values():
-            row['path'] = str((self.bridge_path.parent / row['path']).resolve())
-            w.checked(row)
-        sources = bridge['sources']
-        self.anchor = w.fmt.parse(Path(sources['anchor_native']['path']).read_bytes())
-        self.calibration = w.read(sources['color_bridge']['path'])
-        self.grid_model = w.read(sources['grid_response']['path'])['model']
-        self.anchor_grid = np.asarray(self.anchor['parameters']['grid']['photo']).reshape(3,5,9,9)
-        checkpoint = torch.load(contract['sources']['grid_weights']['path'], map_location='cpu', weights_only=True)
-        self.response = Response(checkpoint['seed'], checkpoint['width'])
-        self.response.load_state_dict(checkpoint['state'])
-        self.response.to(device).eval().requires_grad_(False)
-        self.identity = self.configure()
-
-    def configure(self):
-        manifest = w.read(self.contract['sources']['upstream_manifest']['path'])
-        upstream = w.HERE.parent / 'third_party'
-        # Patch Windows libm paths in a writable per-run copy, retaining MIT source.
-        runtime = Path(os.environ.get('M4_TRAINING_CACHE', self.assets/'_runtime')) / 'sonylook'
-        runtime.mkdir(parents=True, exist_ok=True)
-        patched = []
-        for row in manifest['files']:
-            source = upstream / row['path']
-            w.checked(dict(row, path=str(source)))
-            text = source.read_text('utf8')
-            if os.name == 'nt' and '/usr/lib/libSystem.B.dylib' in text:
-                text = text.replace('/usr/lib/libSystem.B.dylib', 'ucrtbase.dll')
-                patched.append(row['path'])
-            elif sys.platform.startswith('linux') and '/usr/lib/libSystem.B.dylib' in text:
-                text = text.replace('/usr/lib/libSystem.B.dylib', 'libm.so.6')
-                patched.append(row['path'])
-            target = runtime / source.name
-            if not target.exists() or target.read_text('utf8') != text:
-                target.write_text(text, encoding='utf8', newline='\n')
-        os.environ['SONY_EDIT_BINARY'] = self.contract['sources']['edit_constants']['path']
-        os.environ['SONY_EDIT_RESOURCES'] = str(Path(self.contract['sources']['srsettings']['path']).parent)
-        os.environ['SONYLOOK_CACHE_DIR'] = str(runtime.parent/'table-cache')
-        sys.path.insert(0, str(runtime))
-        w.raw_module()
-        import edit_binary
-        actual = hashlib.sha256(edit_binary.arm64_slice()).hexdigest()
-        if actual != self.contract['edit_arm64_sha256']:
-            raise ValueError('Unsupported Edit ARM64 slice')
-        return dict(upstream_commit=manifest['commit'], edit_arm64_sha256=actual,
-                    model_math_contract=self.contract['original_math_contract_sha256'],
-                    platform_patches=patched, running_Sony_process=False, camera_access=False)
-
-    def forward(self, rgb, grid):
-        """Differentiable post-native operator; RGB in 0..255, grid in native units."""
-        rgb = torch.as_tensor(rgb, dtype=torch.float64, device=self.device)
-        zero = torch.zeros((3,5,9,9), dtype=rgb.dtype, device=rgb.device)
-        base = pixel_bridge.torch_transform(rgb, zero, self.grid_model, self.calibration,
-                                           self.anchor_grid).to(torch.float32)
-        grid = torch.as_tensor(grid, dtype=torch.float32, device=rgb.device).reshape(1,3,5,9,9)
-        return self.response(base[None], grid)[0][0]
-
-    def bake(self, native, size=129):
-        """The formal table keeps the established node order and 32768 chunk size."""
-        grid = np.asarray(native['parameters']['grid']['photo']).reshape(3,5,9,9)
-        axis = np.linspace(0,255,size)
-        samples = np.stack(np.meshgrid(axis,axis,axis,indexing='ij'),-1).reshape(-1,3)
-        table = np.empty_like(samples)
-        with torch.no_grad():
-            for start in range(0,len(samples),32768):
-                table[start:start+32768] = self.forward(samples[start:start+32768],grid).cpu().numpy()
-        return table.reshape(size,size,size,3)
-
-    def sample(self, native16, table):
-        """Formal RGB16 output. CPU and the retained CUDA kernel use float64."""
-        values = np.ascontiguousarray(native16,dtype='<u2').reshape(-1,3)
-        if self.device.startswith('cuda'):
-            import cuda_pixels
-            if cuda_pixels.compiler_path() is None:
-                raise RuntimeError('Formal CUDA RGB16 replay requires CUDA Toolkit/NVRTC; use --device cpu otherwise')
-            runtime = cuda_pixels.runtime()
-            out = np.empty_like(values)
-            with runtime.buffers() as alloc:
-                args = [alloc(values),alloc(size=out.nbytes),C.c_int(len(values)),C.c_int(len(table)),
-                        alloc(np.asarray(table,np.float64))]
-                runtime.launch('render_color',len(values),args)
-                runtime.check(runtime.driver.cuMemcpyDtoH_v2(out.ctypes.data,args[1],out.nbytes))
-            return out
-        pos=values.astype(np.float64)*(len(table)-1)/65535
-        low=np.minimum(pos.astype(int),len(table)-2); fraction=pos-low
-        out=np.zeros(values.shape,np.float64)
-        for corner in np.ndindex(2,2,2):
-            c=np.asarray(corner); at=low+c
-            weight=np.prod(np.where(c,fraction,1-fraction),axis=1)
-            out+=weight[:,None]*table[at[:,0],at[:,1],at[:,2]]
-        return np.rint(np.clip(out,0,255)*257).astype(np.uint16)
-
-    def chart_native(self, native):
-        """Actual Sony ARW CFA-derived interiors; design RGB is never the input."""
-        dataset=w.read(self.assets/'charts/dataset.json')
-        raw=self.assets/dataset['raw_files']['arw']['path']
-        w.checked(dict(dataset['raw_files']['arw'],path=str(raw)))
-        inputs=np.load(self.assets/'charts/sony_input.npz',allow_pickle=False)
-        import native_frontend as E
-        import sony_render as R
-        with E.selected_record(raw,native,'endpoint0-legacy','fixed'):
-            look=R.Look('Standard',R.load_looks(str(raw)),fade=0,use_rust=False)
-            result=look.render(inputs['front'][:,None,:],pointwise=True,
-                               sscs=dataset['captured_context']['sscs'],strip=0)[:,0]
-        return result.astype(np.uint16)<<2
-
-    def check_defaults(self,native):
-        if native['defaults'] != self.anchor['defaults']:
-            raise ValueError('This model requires the calibrated menu defaults; independent slider mapping is not qualified')
+===== CAMERA MODEL: TABLE GENERATION =====
+     1  """Frozen M4 forward model: explicit native frontend, bridge and signed7 NN.
+     2
+     3  The trained camera response is fixed. Optimizers change native JSON parameters.
+     4  This implementation does not require a running Sony application or a camera.
+     5  """
+     6  from pathlib import Path
+     7  import ctypes as C
+     8  import hashlib
+     9  import os
+    10  import sys
+    11  import numpy as np
+    12  import torch
+    13  import support as w
+    14  import pixel_bridge
+    15  from response_network import Response
+    16
+    17  torch.set_num_threads(1)
+    18  torch.backends.cuda.matmul.allow_tf32 = False
+    19
+    20
+    21  class CameraModel:
+    22      def __init__(self, assets, sony_edit=None, srsettings=None, device='cuda'):
+    23          self.assets = Path(assets).resolve()
+    24          self.device = device
+    25          self.path = self.assets / 'models/forward_model.json'
+    26          contract = w.read(self.path)
+    27          if contract.get('schema') != 'm4-camera-forward/2' or contract.get('backend') != 'edit-explicit':
+    28              raise ValueError('Expected the supplied explicit M4 model')
+    29          supplied = {'external:sony-edit': sony_edit or os.environ.get('SONY_EDIT_BINARY'),
+    30                      'external:srsettings': srsettings or os.environ.get('M4_SRSETTINGS')}
+    31          for key, row in contract['sources'].items():
+    32              path = row['path']
+    33              if path.startswith('external:'):
+    34                  if not supplied[path]:
+    35                      raise FileNotFoundError('Supply local file for ' + path)
+    36                  row['path'] = str(Path(supplied[path]).resolve())
+    37              elif path.startswith('code:'):
+    38                  row['path'] = str((w.HERE / path[5:]).resolve())
+    39              else:
+    40                  row['path'] = str((self.path.parent / path).resolve())
+    41              w.checked(row)
+    42          self.contract = contract
+    43          self.bridge_path = Path(contract['sources']['camera_bridge']['path'])
+    44          bridge = w.read(self.bridge_path)
+    45          for row in bridge['sources'].values():
+    46              row['path'] = str((self.bridge_path.parent / row['path']).resolve())
+    47              w.checked(row)
+    48          sources = bridge['sources']
+    49          self.anchor = w.fmt.parse(Path(sources['anchor_native']['path']).read_bytes())
+    50          self.calibration = w.read(sources['color_bridge']['path'])
+    51          self.grid_model = w.read(sources['grid_response']['path'])['model']
+    52          self.anchor_grid = np.asarray(self.anchor['parameters']['grid']['photo']).reshape(3,5,9,9)
+    53          checkpoint = torch.load(contract['sources']['grid_weights']['path'], map_location='cpu', weights_only=True)
+    54          self.response = Response(checkpoint['seed'], checkpoint['width'])
+    55          self.response.load_state_dict(checkpoint['state'])
+    56          self.response.to(device).eval().requires_grad_(False)
+    57          self.identity = self.configure()
+    58
+    59      def configure(self):
+    60          manifest = w.read(self.contract['sources']['upstream_manifest']['path'])
+    61          upstream = w.HERE.parent / 'third_party'
+    62          # Patch Windows libm paths in a writable per-run copy, retaining MIT source.
+    63          runtime = Path(os.environ.get('M4_TRAINING_CACHE', self.assets/'_runtime')) / 'sonylook'
+    64          runtime.mkdir(parents=True, exist_ok=True)
+    65          patched = []
+    66          for row in manifest['files']:
+    67              source = upstream / row['path']
+    68              w.checked(dict(row, path=str(source)))
+    69              text = source.read_text('utf8')
+    70              if os.name == 'nt' and '/usr/lib/libSystem.B.dylib' in text:
+    71                  text = text.replace('/usr/lib/libSystem.B.dylib', 'ucrtbase.dll')
+    72                  patched.append(row['path'])
+    73              elif sys.platform.startswith('linux') and '/usr/lib/libSystem.B.dylib' in text:
+    74                  text = text.replace('/usr/lib/libSystem.B.dylib', 'libm.so.6')
+    75                  patched.append(row['path'])
+    76              target = runtime / source.name
+    77              if not target.exists() or target.read_text('utf8') != text:
+    78                  target.write_text(text, encoding='utf8', newline='\n')
+    79          os.environ['SONY_EDIT_BINARY'] = self.contract['sources']['edit_constants']['path']
+    80          os.environ['SONY_EDIT_RESOURCES'] = str(Path(self.contract['sources']['srsettings']['path']).parent)
+    81          os.environ['SONYLOOK_CACHE_DIR'] = str(runtime.parent/'table-cache')
+    82          sys.path.insert(0, str(runtime))
+    83          w.raw_module()
+    84          import edit_binary
+    85          actual = hashlib.sha256(edit_binary.arm64_slice()).hexdigest()
+    86          if actual != self.contract['edit_arm64_sha256']:
+    87              raise ValueError('Unsupported Edit ARM64 slice')
+    88          return dict(upstream_commit=manifest['commit'], edit_arm64_sha256=actual,
+    89                      model_math_contract=self.contract['original_math_contract_sha256'],
+    90                      platform_patches=patched, running_Sony_process=False, camera_access=False)
+    91
+    92      def forward(self, rgb, grid):
+    93          """Differentiable post-native operator; RGB in 0..255, grid in native units."""
+    94          rgb = torch.as_tensor(rgb, dtype=torch.float64, device=self.device)
+    95          zero = torch.zeros((3,5,9,9), dtype=rgb.dtype, device=rgb.device)
+    96          base = pixel_bridge.torch_transform(rgb, zero, self.grid_model, self.calibration,
+    97                                             self.anchor_grid).to(torch.float32)
+    98          grid = torch.as_tensor(grid, dtype=torch.float32, device=rgb.device).reshape(1,3,5,9,9)
+    99          return self.response(base[None], grid)[0][0]
+   100
+   101      def bake(self, native, size=129):
+   102          """The formal table keeps the established node order and 32768 chunk size."""
+   103          grid = np.asarray(native['parameters']['grid']['photo']).reshape(3,5,9,9)
+   104          axis = np.linspace(0,255,size)
+   105          samples = np.stack(np.meshgrid(axis,axis,axis,indexing='ij'),-1).reshape(-1,3)
+   106          table = np.empty_like(samples)
+   107          with torch.no_grad():
+   108              for start in range(0,len(samples),32768):
+   109                  table[start:start+32768] = self.forward(samples[start:start+32768],grid).cpu().numpy()
+   110          return table.reshape(size,size,size,3)
+   111
+   112      def sample(self, native16, table):
+   113          """Formal RGB16 output. CPU and the retained CUDA kernel use float64."""
+   114          values = np.ascontiguousarray(native16,dtype='<u2').reshape(-1,3)
+   115          if self.device.startswith('cuda'):
+   116              import cuda_pixels
+   117              if cuda_pixels.compiler_path() is None:
+   118                  raise RuntimeError('Formal CUDA RGB16 replay requires CUDA Toolkit/NVRTC; use --device cpu otherwise')
+   119              runtime = cuda_pixels.runtime()
+   120              out = np.empty_like(values)
+   121              with runtime.buffers() as alloc:
+   122                  args = [alloc(values),alloc(size=out.nbytes),C.c_int(len(values)),C.c_int(len(table)),
+   123                          alloc(np.asarray(table,np.float64))]
+   124                  runtime.launch('render_color',len(values),args)
+   125                  runtime.check(runtime.driver.cuMemcpyDtoH_v2(out.ctypes.data,args[1],out.nbytes))
+   126              return out
+   127          pos=values.astype(np.float64)*(len(table)-1)/65535
+   128          low=np.minimum(pos.astype(int),len(table)-2); fraction=pos-low
+   129          out=np.zeros(values.shape,np.float64)
+   130          for corner in np.ndindex(2,2,2):
+   131              c=np.asarray(corner); at=low+c
+   132              weight=np.prod(np.where(c,fraction,1-fraction),axis=1)
+   133              out+=weight[:,None]*table[at[:,0],at[:,1],at[:,2]]
+   134          return np.rint(np.clip(out,0,255)*257).astype(np.uint16)
+   135
+   136      def chart_native(self, native):
+   137          """Actual Sony ARW CFA-derived interiors; design RGB is never the input."""
+   138          dataset=w.read(self.assets/'charts/dataset.json')
+   139          raw=self.assets/dataset['raw_files']['arw']['path']
+   140          w.checked(dict(dataset['raw_files']['arw'],path=str(raw)))
+   141          inputs=np.load(self.assets/'charts/sony_input.npz',allow_pickle=False)
+   142          import native_frontend as E
+   143          import sony_render as R
+   144          with E.selected_record(raw,native,'endpoint0-legacy','fixed'):
+   145              look=R.Look('Standard',R.load_looks(str(raw)),fade=0,use_rust=False)
+   146              result=look.render(inputs['front'][:,None,:],pointwise=True,
+   147                                 sscs=dataset['captured_context']['sscs'],strip=0)[:,0]
+   148          return result.astype(np.uint16)<<2
+   149
+   150      def check_defaults(self,native):
 
 ===== TRAINING ENTRY =====
-"""Small Agent entry points; no camera control, GUI or automatic publication."""
-from pathlib import Path
-import argparse
-import json
-import sys
-import time
+     1  """Small Agent entry points; no camera control, GUI or automatic publication."""
+     2  from pathlib import Path
+     3  import argparse
+     4  import json
+     5  import sys
+     6  import time
+     7
+     8  HERE=Path(__file__).resolve().parent
+     9  sys.path.insert(0,str(HERE/'source'))
+    10
+    11
+    12  def main():
+    13      parser=argparse.ArgumentParser(description=__doc__)
+    14      parser.add_argument('action',choices=['doctor','render-chart','render','fit-chart'])
+    15      parser.add_argument('--assets',required=True,type=Path)
+    16      parser.add_argument('--sony-edit',type=Path,help='Locally supplied supported Edit Mach-O universal binary')
+    17      parser.add_argument('--srsettings',type=Path,help='Locally supplied srsettings0000.tbl')
+    18      parser.add_argument('--device',default='auto',choices=['auto','cpu','cuda'])
+    19      parser.add_argument('--native',type=Path,help='Validated camera-look v2 seed/candidate JSON')
+    20      parser.add_argument('--raw',type=Path)
+    21      targets=parser.add_mutually_exclusive_group()
+    22      targets.add_argument('--film',help='Bundled Fuji target key; defaults to CC when no TIFF is supplied')
+    23      targets.add_argument('--target-tiff',type=Path,help='User-exported RGB16 sRGB dense chart')
+    24      parser.add_argument('--assume-srgb',action='store_true',help='Confirm sRGB for a target TIFF without an ICC profile')
+    25      parser.add_argument('--target-notes',default='',help='Editor, LUT, input space, WB and exposure recipe')
+    26      parser.add_argument('--qualification',choices=['per-colour','aggregate'],default='per-colour',
+    27                          help='Chart gate: every colour protected, or lower mean with non-increasing P95')
+    28      parser.add_argument('--output',type=Path)
+    29      parser.add_argument('--steps',type=int,default=1800)
+    30      parser.add_argument('--trust',type=int,default=16)
+    31      parser.add_argument('--name',default='My look')
+    32      parser.add_argument('--roi',type=int,nargs=4,metavar=('X','Y','W','H'))
+    33      args=parser.parse_args()
+    34      if (args.target_tiff or args.film) and args.action not in ('render-chart','fit-chart'):
+    35          parser.error('Target options apply to render-chart and fit-chart')
+    36      if (args.assume_srgb or args.target_notes) and args.target_tiff is None:
+    37          parser.error('--assume-srgb and --target-notes require --target-tiff')
+    38      if args.steps < 1 or args.trust < 0:
+    39          parser.error('--steps must be positive and --trust must be non-negative')
+    40      import numpy as np
+    41      import torch
+    42      if args.device=='auto':args.device='cuda'if torch.cuda.is_available()else'cpu'
+    43      import support as w
+    44      from camera_model import CameraModel
+    45      model=CameraModel(args.assets,args.sony_edit,args.srsettings,args.device)
+    46      if args.action=='doctor':
+    47          print(json.dumps(dict(ready=True,identity=model.identity,assets=str(model.assets),
+    48                                device=args.device,camera_access=False),ensure_ascii=False,indent=2))
+    49          return
+    50      if args.native is None or args.output is None:
+    51          parser.error('Supply --native and a new --output directory')
+    52      out=args.output.resolve()
+    53      if out.exists():
+    54          parser.error('Choose a new output directory; previous results are retained')
+    55      native=w.fmt.parse(args.native.read_bytes());model.check_defaults(native)
+    56      started=time.monotonic()
+    57      if args.action in ('render-chart','fit-chart'):
+    58          from evaluation import metrics
+    59          dataset=w.read(model.assets/'charts/dataset.json')
+    60          if args.target_tiff is not None:
+    61              from chart_target import load_tiff
+    62              try:
+    63                  target,target_info=load_tiff(args.target_tiff,dataset,assume_srgb=args.assume_srgb)
+    64              except (ValueError, OSError) as error:
+    65                  parser.error(str(error))
+    66              target_info['recipe_notes']=args.target_notes
+    67          else:
+    68              film=args.film or 'CC'
+    69              target_path=model.assets/'charts/fuji_targets.npz'
+    70              with np.load(target_path,allow_pickle=False)as z:
+    71                  if film not in z:parser.error('Film not in target dataset: '+film)
+    72                  target=z[film].copy()
+    73              target_info=dict(kind='bundled-fuji',film=film,file=w.pin(target_path))
+    74          out.mkdir(parents=True)
+    75          w.save(out/'target.json',target_info)
+    76          native16=model.chart_native(native)
+    77          if args.action=='fit-chart':
+    78              from fit_grid import fit
+    79              result=fit(model,native,native16,target,out,name=args.name,steps=args.steps,trust=args.trust,
+    80                         qualification=args.qualification,new_identity=args.target_tiff is not None)
+    81          else:
+    82              prediction=model.sample(native16,model.bake(native))
+    83              with np.load(model.assets/'charts/sony_input.npz',allow_pickle=False)as z:kinds=z['kind'].copy()
+    84              result,de=metrics(prediction,target,kinds)
+    85              np.savez_compressed(out/'samples.npz',prediction=prediction,target=target,deltaE00=de,kinds=kinds)
+    86              w.save(out/'metrics.json',result)
+    87          result.update(native=w.pin(args.native),model=w.pin(model.path),dataset_id=dataset['dataset_id'],target=target_info,
+    88                        seconds_total=time.monotonic()-started,physical_camera_test=False)
+    89          w.save(out/'receipt.json',result)
+    90      else:
+    91          if args.raw is None:parser.error('Supply --raw')
+    92          out.mkdir(parents=True)
+    93          import native_frontend as E
+    94          result=E.decode(args.raw,native,out/'native.tif',dict(identity=model.identity),roi=args.roi)
+    95          import tifffile
+    96          image=tifffile.memmap(out/'native.tif')
+    97          table=model.bake(native)
+    98          from PIL import ImageCms
+    99          icc=ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()
+   100          target=tifffile.memmap(out/'render.tif',shape=image.shape,dtype='<u2',photometric='rgb',metadata=None,
+   101                                extratags=[(34675,'B',len(icc),icc,False)])
+   102          for y in range(0,len(image),128):
+   103              block=image[y:y+128]
+   104              target[y:y+128]=model.sample(block.reshape(-1,3),table).reshape(block.shape)
+   105          target.flush()
+   106          result.update(raw=w.pin(args.raw),native=w.pin(args.native),model=w.pin(model.path),
+   107                        seconds_total=time.monotonic()-started,output=w.pin(out/'render.tif'))
+   108          w.save(out/'receipt.json',result)
+   109      print(json.dumps(dict(output=str(out),action=args.action,seconds=round(time.monotonic()-started,3),
+   110                            physical_camera_test=False),ensure_ascii=False))
+   111
+   112
+   113  if __name__=='__main__':main()
 
-HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE/'source'))
-
-
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action',choices=['doctor','render-chart','render','fit-chart'])
-    parser.add_argument('--assets',required=True,type=Path)
-    parser.add_argument('--sony-edit',type=Path,help='Locally supplied supported Edit Mach-O universal binary')
-    parser.add_argument('--srsettings',type=Path,help='Locally supplied srsettings0000.tbl')
-    parser.add_argument('--device',default='auto',choices=['auto','cpu','cuda'])
-    parser.add_argument('--native',type=Path,help='Validated camera-look v2 seed/candidate JSON')
-    parser.add_argument('--raw',type=Path)
-    targets=parser.add_mutually_exclusive_group()
-    targets.add_argument('--film',help='Bundled Fuji target key; defaults to CC when no TIFF is supplied')
-    targets.add_argument('--target-tiff',type=Path,help='User-exported RGB16 sRGB dense chart')
-    parser.add_argument('--assume-srgb',action='store_true',help='Confirm sRGB for a target TIFF without an ICC profile')
-    parser.add_argument('--target-notes',default='',help='Editor, LUT, input space, WB and exposure recipe')
-    parser.add_argument('--qualification',choices=['per-colour','aggregate'],default='per-colour',
-                        help='Chart gate: every colour protected, or lower mean with non-increasing P95')
-    parser.add_argument('--output',type=Path)
-    parser.add_argument('--steps',type=int,default=1800)
-    parser.add_argument('--trust',type=int,default=16)
-    parser.add_argument('--name',default='My look')
-    parser.add_argument('--roi',type=int,nargs=4,metavar=('X','Y','W','H'))
-    args=parser.parse_args()
-    if (args.target_tiff or args.film) and args.action not in ('render-chart','fit-chart'):
-        parser.error('Target options apply to render-chart and fit-chart')
-    if (args.assume_srgb or args.target_notes) and args.target_tiff is None:
-        parser.error('--assume-srgb and --target-notes require --target-tiff')
-    if args.steps < 1 or args.trust < 0:
-        parser.error('--steps must be positive and --trust must be non-negative')
-    import numpy as np
-    import torch
-    if args.device=='auto':args.device='cuda'if torch.cuda.is_available()else'cpu'
-    import support as w
-    from camera_model import CameraModel
-    model=CameraModel(args.assets,args.sony_edit,args.srsettings,args.device)
-    if args.action=='doctor':
-        print(json.dumps(dict(ready=True,identity=model.identity,assets=str(model.assets),
-                              device=args.device,camera_access=False),ensure_ascii=False,indent=2))
-        return
-    if args.native is None or args.output is None:
-        parser.error('Supply --native and a new --output directory')
-    out=args.output.resolve()
-    if out.exists():
-        parser.error('Choose a new output directory; previous results are retained')
-    native=w.fmt.parse(args.native.read_bytes());model.check_defaults(native)
-    started=time.monotonic()
-    if args.action in ('render-chart','fit-chart'):
-        from evaluation import metrics
-        dataset=w.read(model.assets/'charts/dataset.json')
-        if args.target_tiff is not None:
-            from chart_target import load_tiff
-            try:
-                target,target_info=load_tiff(args.target_tiff,dataset,assume_srgb=args.assume_srgb)
-            except (ValueError, OSError) as error:
-                parser.error(str(error))
-            target_info['recipe_notes']=args.target_notes
-        else:
-            film=args.film or 'CC'
-            target_path=model.assets/'charts/fuji_targets.npz'
-            with np.load(target_path,allow_pickle=False)as z:
-                if film not in z:parser.error('Film not in target dataset: '+film)
-                target=z[film].copy()
-            target_info=dict(kind='bundled-fuji',film=film,file=w.pin(target_path))
-        out.mkdir(parents=True)
-        w.save(out/'target.json',target_info)
-        native16=model.chart_native(native)
-        if args.action=='fit-chart':
-            from fit_grid import fit
-            result=fit(model,native,native16,target,out,name=args.name,steps=args.steps,trust=args.trust,
-                       qualification=args.qualification,new_identity=args.target_tiff is not None)
-        else:
-            prediction=model.sample(native16,model.bake(native))
-            with np.load(model.assets/'charts/sony_input.npz',allow_pickle=False)as z:kinds=z['kind'].copy()
-            result,de=metrics(prediction,target,kinds)
-            np.savez_compressed(out/'samples.npz',prediction=prediction,target=target,deltaE00=de,kinds=kinds)
-            w.save(out/'metrics.json',result)
-        result.update(native=w.pin(args.native),model=w.pin(model.path),dataset_id=dataset['dataset_id'],target=target_info,
-                      seconds_total=time.monotonic()-started,physical_camera_test=False)
-        w.save(out/'receipt.json',result)
-    else:
-        if args.raw is None:parser.error('Supply --raw')
-        out.mkdir(parents=True)
-        import native_frontend as E
-        result=E.decode(args.raw,native,out/'native.tif',dict(identity=model.identity),roi=args.roi)
-        import tifffile
-        image=tifffile.memmap(out/'native.tif')
-        table=model.bake(native)
-        from PIL import ImageCms
-        icc=ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()
-        target=tifffile.memmap(out/'render.tif',shape=image.shape,dtype='<u2',photometric='rgb',metadata=None,
-                              extratags=[(34675,'B',len(icc),icc,False)])
-        for y in range(0,len(image),128):
-            block=image[y:y+128]
-            target[y:y+128]=model.sample(block.reshape(-1,3),table).reshape(block.shape)
-        target.flush()
-        result.update(raw=w.pin(args.raw),native=w.pin(args.native),model=w.pin(model.path),
-                      seconds_total=time.monotonic()-started,output=w.pin(out/'render.tif'))
-        w.save(out/'receipt.json',result)
-    print(json.dumps(dict(output=str(out),action=args.action,seconds=round(time.monotonic()-started,3),
-                          physical_camera_test=False),ensure_ascii=False))
-
-
-if __name__=='__main__':main()
-❯ echo "===== TRAINING ASSETS ====="
-find training assets/M4-training-assets -maxdepth 4 -type f \
--not -path '*/__pycache__/*' \
-| grep -Ei 'model|bridge|calib|response|runtime|requirements|\.json$|\.npz$|\.pt$|\.pth$' \
-| head -100
-
-echo
-echo "===== MODEL LOADING REFERENCES ====="
-grep -RniE \
-'FrozenTable|load_model|load.*json|torch.load|grid_model|calibration' \
-training/source training/run.py \
---include='*.py' 2>/dev/null | head -100
 ===== TRAINING ASSETS =====
-find: assets/M4-training-assets: No such file or directory
-training/source-manifest.json
-training/MODEL.md
-training/requirements.txt
-training/source/edit_bridge.py
-training/source/camera_model.py
-training/source/response_network.py
-training/source/photo_profiles.json
-training/source/pixel_bridge.py
-training/source/bridge_network.py
-training/source/camera_model.py.pre-linux-patch.bak
-training/charts/manifest.json
-training/third_party/source-manifest.json
-training/third_party/SONY_LOOK_BRIDGE_LICENSE
-training/validation.json
-training/MODEL.en.md
-training/assets-manifest.json
-
-===== MODEL LOADING REFERENCES =====
-training/source/camera_model.py:50:        self.calibration = w.read(sources['color_bridge']['path'])
-training/source/camera_model.py:51:        self.grid_model = w.read(sources['grid_response']['path'])['model']
-training/source/camera_model.py:53:        checkpoint = torch.load(contract['sources']['grid_weights']['path'], map_location='cpu', weights_only=True)
-training/source/camera_model.py:96:        base = pixel_bridge.torch_transform(rgb, zero, self.grid_model, self.calibration,
-training/source/pixel_bridge.py:17:def torch_transform(rgb, grid, grid_model, calibration=None, anchor_grid=None):
-training/source/pixel_bridge.py:25:    x=(rgb+torch_correction(calibration,rgb)).clamp(0,255)
-training/source/pixel_bridge.py:26:    base=grid_model.get('base',grid_model);design=x/127.5-1
-training/source/pixel_bridge.py:40:    if grid_model.get('schema')=='m4-full-pixel-grid/1':
-training/source/pixel_bridge.py:42:        if grid_model['degree']==2:
-training/source/pixel_bridge.py:45:        shift=shift+feature@tensor(grid_model['weights'])
-training/source/frozen_table.py:11:class FrozenTable:
-training/source/frozen_table.py:22:                    model.grid_model,model.calibration,model.anchor_grid)
-training/source/cuda_pixels.py:111:    def bake(self,grid,model,calibration,size,anchor):
-training/source/cuda_pixels.py:116:        components=parts(calibration);offsets=[0];centers=[];weights=[];inverse=[];limits=[]
-training/source/native_codec.py:166:    return json.loads((HERE/'photo_profiles.json').read_text('utf-8'))['profiles']
+../../workspace/A7m4-Film-Lab/Other/Kodak_Portra400.json
+../../workspace/A7m4-Film-Lab/Kodak/PORTRA800-NB.json
+../../workspace/A7m4-Film-Lab/Kodak/PORTRA800-B.json
+../../workspace/A7m4-Film-Lab/Kodak/PORTRA160-B.json
+../../workspace/A7m4-Film-Lab/Kodak/PORTRA400-B.json
+../../workspace/A7m4-Film-Lab/Kodak/PORTRA160-NB-L.json
+../../workspace/A7m4-Film-Lab/Kodak/PORTRA160-B-L.json
+../../workspace/A7m4-Film-Lab/Kodak/PORTRA400-B-L.json
+../../workspace/A7m4-Film-Lab/Kodak/PORTRA800-NB-L.json
+../../workspace/A7m4-Film-Lab/Kodak/PORTRA400-NB-L.json
+../../workspace/A7m4-Film-Lab/Kodak/PORTRA800-B-L.json
+../../workspace/A7m4-Film-Lab/Kodak/PORTRA160-NB.json
+../../output/PORTRA160-B.compat.json
+../../output/portra160-smoke-03/receipt.json
+../../assets/M4-training-assets/models/grid_response.pt
+../../assets/M4-training-assets/models/forward_model.json

@@ -1,4 +1,40 @@
-========== CAMERA MODEL ==========
+========== CAMERA MODEL CHANGE ==========
+diff --git a/training/source/camera_model.py b/training/source/camera_model.py
+index 8b93909..c9b7add 100644
+--- a/training/source/camera_model.py
++++ b/training/source/camera_model.py
+@@ -70,6 +70,9 @@ class CameraModel:
+             if os.name == 'nt' and '/usr/lib/libSystem.B.dylib' in text:
+                 text = text.replace('/usr/lib/libSystem.B.dylib', 'ucrtbase.dll')
+                 patched.append(row['path'])
++            elif sys.platform.startswith('linux') and '/usr/lib/libSystem.B.dylib' in text:
++                text = text.replace('/usr/lib/libSystem.B.dylib', 'libm.so.6')
++                patched.append(row['path'])
+             target = runtime / source.name
+             if not target.exists() or target.read_text('utf8') != text:
+                 target.write_text(text, encoding='utf8', newline='\n')
+
+========== CURRENT FILE HASH ==========
+6e416b35f709365abc45b090716e26cc83214595989b9de71113d139ee8c3baf  /Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py
+
+========== BACKUP FILE HASH ==========
+2bd1312e001753444235be67ad62244ed8893459d5d982ed798d12ab8cff5595  /Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py.pre-linux-patch.bak
+
+========== CURRENT VS BACKUP DIFF ==========
+--- /Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py.pre-linux-patch.bak	2026-12-12 22:12:21
++++ /Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py	2026-12-12 22:12:44
+@@ -70,6 +70,9 @@
+             if os.name == 'nt' and '/usr/lib/libSystem.B.dylib' in text:
+                 text = text.replace('/usr/lib/libSystem.B.dylib', 'ucrtbase.dll')
+                 patched.append(row['path'])
++            elif sys.platform.startswith('linux') and '/usr/lib/libSystem.B.dylib' in text:
++                text = text.replace('/usr/lib/libSystem.B.dylib', 'libm.so.6')
++                patched.append(row['path'])
+             target = runtime / source.name
+             if not target.exists() or target.read_text('utf8') != text:
+                 target.write_text(text, encoding='utf8', newline='\n')
+
+========== ORIGINAL UPSTREAM VERSION ==========
 """Frozen M4 forward model: explicit native frontend, bridge and signed7 NN.
 
 The trained camera response is fixed. Optimizers change native JSON parameters.
@@ -70,9 +106,6 @@ class CameraModel:
             text = source.read_text('utf8')
             if os.name == 'nt' and '/usr/lib/libSystem.B.dylib' in text:
                 text = text.replace('/usr/lib/libSystem.B.dylib', 'ucrtbase.dll')
-                patched.append(row['path'])
-            elif sys.platform.startswith('linux') and '/usr/lib/libSystem.B.dylib' in text:
-                text = text.replace('/usr/lib/libSystem.B.dylib', 'libm.so.6')
                 patched.append(row['path'])
             target = runtime / source.name
             if not target.exists() or target.read_text('utf8') != text:
@@ -151,250 +184,3 @@ class CameraModel:
     def check_defaults(self,native):
         if native['defaults'] != self.anchor['defaults']:
             raise ValueError('This model requires the calibrated menu defaults; independent slider mapping is not qualified')
-
-========== EVALUATION ==========
-"""Exact paired-colour scoring, neutral/shadow diagnostics and RGB histograms."""
-import numpy as np
-from color_math import lab
-from color_delta import delta_e_2000
-
-
-def metrics(prediction16, target, kinds=None):
-    rgb=np.asarray(prediction16,dtype=float)/65535
-    target=np.asarray(target,dtype=float)
-    if rgb.shape!=target.shape:
-        raise ValueError('Prediction and target sampling do not match')
-    pl,tl=lab(rgb),lab(target)
-    de=delta_e_2000(pl,tl)
-    def score(mask):
-        x=de[mask]
-        if not len(x):return None
-        return dict(count=len(x),mean=float(x.mean()),p95=float(np.percentile(x,95)),maximum=float(x.max()),
-                    RGB_RMSE_255=float(np.sqrt(np.mean(((rgb[mask]-target[mask])*255)**2))))
-    result=dict(all=score(np.ones(len(de),bool)),
-                shadow=score((tl[:,0]>=5)&(tl[:,0]<=35)),
-                rgb_histogram=dict(bins=256,prediction=[np.histogram(rgb[:,i],np.linspace(0,1,257))[0].tolist()for i in range(3)],
-                                   target=[np.histogram(target[:,i],np.linspace(0,1,257))[0].tolist()for i in range(3)]),
-                error_unit='CIEDE2000, sRGB D65 Lab; RGB RMSE in 0..255',
-                physical_camera_test=False)
-    if kinds is not None:
-        result['categories']={str(k):score(kinds==k) for k in np.unique(kinds)}
-        gray=kinds=='gray'
-        result['neutral'] = dict(predicted_Lab=pl[gray].tolist(),target_Lab=tl[gray].tolist(),
-                                target_L5_to35=score(gray&(tl[:,0]>=5)&(tl[:,0]<=35)))
-        from colorsys import rgb_to_hsv
-        ph=np.asarray([rgb_to_hsv(*v)for v in rgb]);th=np.asarray([rgb_to_hsv(*v)for v in target])
-        stable=(np.hypot(pl[:,1],pl[:,2])>=5)&(np.hypot(tl[:,1],tl[:,2])>=5)&(ph[:,1]>=.1)&(th[:,1]>=.1)&(pl[:,0]>=5)&(tl[:,0]>=5)
-        angle=(ph[:,0]-th[:,0])*360
-        angle=(angle+180)%360-180
-        result['hue']=dict(valid_count=int(stable.sum()),mean_absolute_degrees=float(np.abs(angle[stable]).mean())if stable.any()else None,
-                           signed_degrees=angle.tolist(),valid=stable.tolist(),
-                           meaning='Predicted hue minus paired target hue; low-chroma/black points masked explicitly')
-    return result,de
-
-
-def protects(candidate, baseline, epsilon=1e-4):
-    """One fixed colour floor; tolerance does not accumulate across search steps."""
-    candidate,baseline=map(np.asarray,(candidate,baseline))
-    return bool(np.all(candidate<=baseline+epsilon))
-
-
-def chart_qualification(candidate, baseline, policy='per-colour', epsilon=1e-4):
-    """Score the chart and expose local trade-offs for an aggregate fit."""
-    candidate, baseline = map(np.asarray, (candidate, baseline))
-    per_colour = protects(candidate, baseline, epsilon)
-    mean_improved = bool(candidate.mean() < baseline.mean())
-    p95_protected = bool(np.percentile(candidate, 95) <= np.percentile(baseline, 95) + epsilon)
-    if policy == 'per-colour':
-        qualified = mean_improved and per_colour
-    elif policy == 'aggregate':
-        qualified = mean_improved and p95_protected
-    else:
-        raise ValueError('Unknown chart qualification policy: ' + policy)
-    regression = candidate - baseline
-    return dict(qualification=policy, chart_candidate_qualified=qualified,
-                per_colour_guard=per_colour, p95_guard=p95_protected, epsilon=epsilon,
-                regressed_colour_count=int(np.count_nonzero(regression > epsilon)),
-                maximum_colour_regression=float(max(0.0, regression.max())))
-
-========== COLOR MATH ==========
-import numpy as np
-
-def lab(rgb):
-    linear=np.where(rgb<=.04045,rgb/12.92,((rgb+.055)/1.055)**2.4)
-    xyz=linear@np.array([[.4124564,.3575761,.1804375],[.2126729,.7151522,.0721750],[.0193339,.1191920,.9503041]]).T
-    v=xyz/np.array([.95047,1.,1.08883]);d=6/29
-    f=np.where(v>d**3,np.cbrt(v),v/(3*d*d)+4/29)
-    return np.stack([116*f[...,1]-16,500*(f[...,0]-f[...,1]),200*(f[...,1]-f[...,2])],axis=-1)
-
-========== DATASET MANIFEST ==========
-{
-  "schema": "m4-training-assets/1",
-  "files": [
-    {
-      "path": "models/bridge/anchor.json",
-      "bytes": 23698,
-      "sha256": "0ace626d1dc69876ac297e60a195151261b73830a50e775a67e787391f360ee0"
-    },
-    {
-      "path": "models/bridge/color_bridge.json",
-      "bytes": 238528,
-      "sha256": "9eec925b60f4c144c5b889ae24cffda776694827cc9de000a503e783e00cf300"
-    },
-    {
-      "path": "models/bridge/forward_model.json",
-      "bytes": 802,
-      "sha256": "db0e75d5dc07ca3427cd27af3fa518f5512c77c0849ed47650959d2f27bb7c6d"
-    },
-    {
-      "path": "models/bridge/grid_response.json",
-      "bytes": 94795,
-      "sha256": "0a81e40ae21474ceab1c8ba7974d053963a8f56e18e0ec84e33a86f1d5dad047"
-    },
-    {
-      "path": "models/forward_model.json",
-      "bytes": 2108,
-      "sha256": "0aa72749b2835e16a5eb537656b7eccf377ea7933e1682cb43663fc2baa40578"
-    },
-    {
-      "path": "models/grid_response.pt",
-      "bytes": 47993,
-      "sha256": "5ee40982e75a42ebd5acd201d6a239208d5d00fb28486b1aad026ed3cee6cf2f"
-    },
-    {
-      "path": "charts/dataset.json",
-      "bytes": 7202,
-      "sha256": "e89298a72782531de3f770fc1655db3c131a99438d5262d14be78a1fe7b8802d"
-    },
-    {
-      "path": "charts/design_pairs.npz",
-      "bytes": 5907687,
-      "sha256": "ff89b472e8a71686bd4ff3d2e3e3fcb1886841a0e39ede91a1878df13310eb53"
-    },
-    {
-      "path": "charts/fuji_targets.npz",
-      "bytes": 17412468,
-      "sha256": "01715e41a49ea2de42c3e0f1b84766ace83e8a6f27dccd58c344bc934501930b"
-    },
-    {
-      "path": "charts/GFX100SII-v4.5-100MP-5300K.RAF",
-      "bytes": 210977920,
-      "sha256": "fd31efd39ed671e39891984ee0f9c56933599d52764a77138c905166cbb8dcda"
-    },
-    {
-      "path": "charts/SONY-v4.5-100MP-5300K.ARW",
-      "bytes": 101487354,
-      "sha256": "45455a7c46d7aa2454e73a67c32b01a29a13739d203e54ed24592a451fd48bd6"
-    },
-    {
-      "path": "charts/SONY-v4.5-100MP-5300K.DNG",
-      "bytes": 203514816,
-      "sha256": "0b9ea8efa0c67f7584409473d959da04716ae469441661955a8a30ab934026b1"
-    },
-    {
-      "path": "charts/sony_input.npz",
-      "bytes": 3567692,
-      "sha256": "f4bf962c2a142d23e64a6b0886325b5f7779336c13fa191b4353c47fb2134f7d"
-    },
-    {
-      "path": "README.md",
-      "bytes": 1127,
-      "sha256": "f09b473bd3354c24d6bae6e694580f4eed2552881a3590c644fcfe30fe3d7753"
-    }
-  ],
-  "bytes": 543284190,
-  "source_repository": "https://github.com/Erlla/sony-a7m4-custom-firmware",
-  "source_required": "training/",
-  "private_camera_photographs": false,
-  "Sony_binaries_or_constants_included": false,
-  "finished_look_pack_included": false,
-  "model_frozen": true,
-  "chart_ARW_SHA256": "45455a7c46d7aa2454e73a67c32b01a29a13739d203e54ed24592a451fd48bd6",
-  "asset_archive": {
-    "path": "M4-LUT-training-assets.zip",
-    "bytes": 65783035,
-    "sha256": "90f077b92f2f7228c545e31c6cf35d66ed7dfba8da543e2694931bd2103b74a4"
-  }
-}
-
-========== MODEL MANIFEST ==========
-{
-  "schema": "m4-camera-forward/2",
-  "backend": "edit-explicit",
-  "model_version": "M4 explicit native frontend + frozen V4 bridge + measured signed7 response",
-  "edit_arm64_sha256": "c250f466835c5380d244de33a6824e9930fe3f250ce9b1d948d5e379cc4c8133",
-  "sources": {
-    "camera_bridge": {
-      "path": "bridge/forward_model.json",
-      "bytes": 802,
-      "sha256": "db0e75d5dc07ca3427cd27af3fa518f5512c77c0849ed47650959d2f27bb7c6d"
-    },
-    "grid_weights": {
-      "path": "grid_response.pt",
-      "bytes": 47993,
-      "sha256": "5ee40982e75a42ebd5acd201d6a239208d5d00fb28486b1aad026ed3cee6cf2f"
-    },
-    "grid_implementation": {
-      "path": "code:response_network.py",
-      "bytes": 2034,
-      "sha256": "5cfa723addf7f4fec2b828d3cd94f6375ba2b691da23c9fbb44a049568c8b75d"
-    },
-    "upstream_manifest": {
-      "path": "code:../third_party/source-manifest.json",
-      "bytes": 5572,
-      "sha256": "48406397d762ee5ed8772c8addbfad4edd1efd363f1d3d5cdb4ca571a9ea92a2"
-    },
-    "edit_constants": {
-      "path": "external:sony-edit",
-      "bytes": 7279952,
-      "sha256": "43ae5e1cb4bc18a52183b430e02b16a4506b89a907a6fd0feed359fa85a82ce9"
-    },
-    "srsettings": {
-      "path": "external:srsettings",
-      "bytes": 89048,
-      "sha256": "ef1dd637b6656dc895246265bd311fbc63b0e95f7b50005ceb61c19d472d9aba"
-    }
-  },
-  "qualification": {
-    "engineering_assumption": "Fixed look camera JPEG and Sony Edit share the relevant color algorithm",
-    "candidate_only": true,
-    "full_BIONZ_bit_exact": false,
-    "independent_scene_validated": false,
-    "original_validated_default_retained": true,
-    "grid_stage": "Empirical M4, not identified with software 3DLut",
-    "context": "photo Gamma6; endpoint0 legacy or separately admitted effective fixed endpoints; captured WB weights",
-    "explicit_lens_correction": false,
-    "explicit_rawnr_DRO_marble": false
-  },
-  "original_math_contract_sha256": "4e516ebced9075eba9a4a69a89f410606abb87434077c4ac8986ca0690968e6d",
-  "transport": "Relative asset paths, code: relative to training/source, external: locally supplied Sony files"
-}
-
-========== VALIDATION ENTRY POINTS ==========
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/run.py:23:    targets.add_argument('--target-tiff',type=Path,help='User-exported RGB16 sRGB dense chart')
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/run.py:61:            from chart_target import load_tiff
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/run.py:63:                target,target_info=load_tiff(args.target_tiff,dataset,assume_srgb=args.assume_srgb)
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/run.py:88:                      seconds_total=time.monotonic()-started,physical_camera_test=False)
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/run.py:110:                          physical_camera_test=False),ensure_ascii=False))
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:95:                pixel_domain='Sony RGB14 shifted left2 into RGB16', lens_correction=False,
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/evaluation.py:24:                physical_camera_test=False)
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:113:        """Formal RGB16 output. CPU and the retained CUDA kernel use float64."""
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:118:                raise RuntimeError('Formal CUDA RGB16 replay requires CUDA Toolkit/NVRTC; use --device cpu otherwise')
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/chart_target.py:1:"""Read a user-exported RGB16 sRGB chart in the model's tile order."""
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/chart_target.py:11:def load_tiff(path, dataset, *, assume_srgb=False):
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/fit_grid.py:101:                physical_camera_test=False,candidate=w.pin(destination))
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/tests/test_chart_target.py:12:from chart_target import load_tiff
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/tests/test_chart_target.py:38:    def test_row_order_and_rgb16_precision_in_plain_zip_and_lzw_exports(self):
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/tests/test_chart_target.py:42:                actual, info = load_tiff(self.path, self.dataset)
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/tests/test_chart_target.py:49:            load_tiff(self.path, self.dataset)
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/tests/test_chart_target.py:50:        actual, info = load_tiff(self.path, self.dataset, assume_srgb=True)
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/tests/test_chart_target.py:61:                    load_tiff(self.path, self.dataset)
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/tests/test_chart_target.py:67:            load_tiff(self.path, self.dataset, assume_srgb=True)
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/charts/manifest.json:212:  "physical_camera_validation": false,
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/validation.json:19:      "max_RGB16_error": 0
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/validation.json:32:      "case": "CPU_and_formal_CUDA_RGB16",
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/validation.json:49:  "CUDA_RGB16_kernel_checked": true,
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/validation.json:51:  "physical_camera": false,
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/validation.json:68:    "physical_camera": false,
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/validation.json:95:    "historical_CPU_vs_current_CUDA_max_RGB16_difference": 1,
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/validation.json:100:    "physical_camera_test": false,

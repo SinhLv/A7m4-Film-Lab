@@ -1,803 +1,400 @@
-========== PROJECT STRUCTURE ==========
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.dockerignore
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/HEAD
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/config
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/description
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/hooks/applypatch-msg.sample
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/hooks/commit-msg.sample
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/hooks/fsmonitor-watchman.sample
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/hooks/post-update.sample
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/hooks/pre-applypatch.sample
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/hooks/pre-commit.sample
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/hooks/pre-merge-commit.sample
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/hooks/pre-push.sample
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/hooks/pre-rebase.sample
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/hooks/pre-receive.sample
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/hooks/prepare-commit-msg.sample
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/hooks/push-to-checkout.sample
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/hooks/sendemail-validate.sample
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/hooks/update.sample
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/index
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/info/exclude
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/logs/HEAD
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/objects/pack/pack-ff22ad853f751980a9abe123893888b2619287ac.idx
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/objects/pack/pack-ff22ad853f751980a9abe123893888b2619287ac.pack
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/objects/pack/pack-ff22ad853f751980a9abe123893888b2619287ac.rev
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/packed-refs
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/refs/heads/main
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.gitattributes
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.gitignore
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/CONTRIBUTING.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/Dockerfile
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/HANDOFF.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/LICENSE
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/LICENSE-MIT-LEGACY
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/REFERENCES.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/THIRD_PARTY_NOTICES.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/__init__.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/__main__.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/aspect_autoreview.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/aspect_capture_clone.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/aspect_playback.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/aspect_ratio_resources.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/awb_priority.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/cli.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/common.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/custom_sound.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/custom_sound_handoff.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/custom_sound_lifecycle.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/custom_sound_policy.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/demo.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/engine.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/fat.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/feature_integration.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/features.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/firmware.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/fl23.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/hardware.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/icon_lz4k.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/jpeg_exif_dimensions.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/maintenance.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/menu_ui_fixes.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/offline.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/patching.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/persistent_cache.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/profiles/awb-priority.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/profiles/battery.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/profiles/custom-sound-burst.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/profiles/custom-sound-handoff.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/profiles/custom-sound-lifecycle.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/profiles/custom-sound-menu-repair.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/profiles/custom-sound-policy.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/profiles/custom-sounds-reference.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/profiles/fl23/ap-recipe.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/profiles/fl23/cp-raw-lossless-recipe.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/profiles/fl23/cp-recipe.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/profiles/lens-af.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/profiles/persistent-cache.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/profiles/sd-recovery.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/profiles/updater.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/raw_alternative_looks.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/recover_sd.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/sd_recovery.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/sd_templates.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/a7m4/transport.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/advanced/_launch.cmd
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/advanced/_launch_recovery.cmd
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/advanced/安装Fastboot驱动.bat
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/advanced/进入fastboot.bat
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/advanced/退出fastboot开机.bat
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/advanced/只检查fastboot连接.bat
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/advanced/一键救砖_从SD卡恢复.bat
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/advanced/备份全部分区.bat
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/advanced/备份全部数据.bat
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/advanced/检查运行环境.bat
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/advanced/进阶维护菜单.bat
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/advanced/恢复官方验签公钥.bat
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/advanced/恢复已备份的分区.bat
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/advanced/查看或设置固件版本.bat
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/advanced/刷入验签跳过版更新器.bat
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/custom-lut-training/AGENT_TRAINING.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/custom-lut-training/AGENT_TRAINING.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/custom-lut-training/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/custom-lut-training/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/custom-lut-training/images/scores.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/custom-lut-training/results.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/custom-lut-training/scores.csv
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/custom-sound-menu-resources-validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/custom-sounds-validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/features-validation-results.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/features-validation.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-code-validation-20261017.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/METHODS.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/FL_FL2_FL3_patch_heatmaps.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/FL_FL2_FL3_signed_Lab.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/current_FL2_ROI.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/current_FL2_hist.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/current_FL2_pair.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/current_FL2_pixel_heat.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/current_FL3_ROI.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/current_FL3_hist.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/current_FL3_pair.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/current_FL3_pixel_heat.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/current_FL_ROI.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/current_FL_hist.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/current_FL_pair.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/current_ST_ROI.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/current_ST_hist.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/current_ST_pair.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/fx2_FL2_ROI.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/fx2_FL2_hist.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/fx2_FL2_pair.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/fx2_FL2_pixel_heat.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/fx2_FL3_ROI.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/fx2_FL3_hist.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/fx2_FL3_pair.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/fx2_FL3_pixel_heat.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/fx2_FL_ROI.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/fx2_FL_hist.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/fx2_FL_pair.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/fx2_ST_ROI.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/fx2_ST_hist.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/fx2_ST_pair.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/assets/summary.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/colour_metrics.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/data/appearance_comparison.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/data/capture_validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/data/dependency_versions.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/data/independent_review.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/data/metadata.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/data/method_validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/data/metrics.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/data/native_patch_review.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/data/recipe_comparison.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/data/source_manifest.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/recheck_results.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/report.html
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/指标汇总.csv
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/逐色块数据.csv
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-raw-lossless-jpeg-comparison-20261017.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-raw-lossless-validation-20261017.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-validation-results-20261017.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/sd-colour-preservation-validation-20261018.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/setup.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/setup.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/validation-results.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/validation.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/wiring.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/wiring.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/examples/custom-sounds/DAGOU.WAV
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/examples/custom-sounds/JIAO.WAV
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/examples/custom-sounds/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/examples/custom-sounds/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/examples/custom-sounds/YEAH.WAV
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/examples/custom-sounds/manifest.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/fastboot/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/fastboot/SOURCES.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/fastboot/assets/fastboot.bin
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/fastboot/assets/manifest.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/fastboot/assets/uart_boot.ino.uf2
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/fastboot/driver/A7M4-Fastboot.cfg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/fastboot/driver/zadig.ini
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/fastboot/portable-inputs.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/fastboot/source/payload/Makefile
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/fastboot/source/payload/fastboot.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/fastboot/source/uart_boot/build-config.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/fastboot/source/uart_boot/serialboot.pio
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/fastboot/source/uart_boot/serialboot.pio.h
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/fastboot/source/uart_boot/uart_boot.ino.cpp
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/keys/published/A7M4_updater_private.pem
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/keys/published/A7M4_updater_public.pem
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/keys/published/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/keys/published/fingerprints.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/00-sd-recovery/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/00-sd-recovery/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/00-sd-recovery/validation.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/01-custom-signing/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/01-custom-signing/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/02-firmware-version/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/02-firmware-version/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/03-fl2-fl3/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/03-fl2-fl3/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/03-fl2-fl3/color-validation-20261017.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/03-fl2-fl3/images/FL2_FL3_contact_sheet.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/03-fl2-fl3/images/RGB_histogram_comparison.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/03-fl2-fl3/raw-alternative-looks-validation.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/03-fl2-fl3/raw-alternative-looks.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/03-fl2-fl3/raw-alternative-looks.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/03-fl2-fl3/sd-colour-preservation.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/04-third-party-battery/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/04-third-party-battery/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/05-third-party-lens-af/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/05-third-party-lens-af/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/05-third-party-lens-af/native-flow-results.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/06-custom-sounds/IMPLEMENTATION.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/06-custom-sounds/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/06-custom-sounds/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/06-custom-sounds/images/audio-import-picker.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/06-custom-sounds/images/focus-sound-menu-location.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/06-custom-sounds/images/focus-sound-settings.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/06-custom-sounds/images/shutter-menu-location.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/06-custom-sounds/images/shutter-settings.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/06-custom-sounds/menu-resource-repair.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/07-custom-aspect-ratios/IMPLEMENTATION.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/07-custom-aspect-ratios/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/07-custom-aspect-ratios/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/07-custom-aspect-ratios/assets/fn-65-24.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/07-custom-aspect-ratios/assets/manifest.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/07-custom-aspect-ratios/assets/selection-65-24.jpg
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/07-custom-aspect-ratios/reference-layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/FN-MENU.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/FN-MENU.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/FORMAT.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/IMPLEMENTATION.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/INPUT.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/INPUT.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/INTEGRATION.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/RUNTIME-CLEANUP.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/RUNTIME-CLEANUP.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/UI-LANGUAGES.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/UI-LANGUAGES.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/images/adjustments.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/images/card-selection.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/images/file-selection.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/images/menu-location.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/images/preview.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/images/provenance.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/images/strength.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/08-custom-lut/reference-layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/09-shell-access/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/09-shell-access/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/09-shell-access/reference-layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/09-shell-access/ssh-sftp.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/09-shell-access/telnet-usb.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/09-shell-access/uart.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/09-shell-access/validation.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/10-awb-priority/IMPLEMENTATION.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/10-awb-priority/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/10-awb-priority/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/10-awb-priority/reference-layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/10-awb-priority/validation.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/11-open-gate/IMPLEMENTATION.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/11-open-gate/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/11-open-gate/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/12-uncropped-4k60-ff/IMPLEMENTATION.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/12-uncropped-4k60-ff/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/12-uncropped-4k60-ff/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/12-uncropped-4k60-ff/images/sharpness-barcode.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/12-uncropped-4k60-ff/images/sharpness-footnote.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/12-uncropped-4k60-ff/images/sharpness-mtf-psd.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/12-uncropped-4k60-ff/images/sharpness-noise-esf.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/12-uncropped-4k60-ff/images/sharpness-tiny-text.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/13-suppress-ntsc-pal-popup/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/13-suppress-ntsc-pal-popup/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/14-bypass-media-speed-check/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/14-bypass-media-speed-check/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/15-oversampled-35k-1080p/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/15-oversampled-35k-1080p/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/acceptance.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/ap.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/ap/fn_geometry.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/ap/menu.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/ap/menu_hooks.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/ap/native_widget_allocation.h
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/ap/preview.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/ap/preview.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/ap/selection.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/ap/selection.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/ap/selection_geometry.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/ap/state.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/cp.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/cp/cp_capture_latch.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/cp/cp_crop_wrappers.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/cp/cp_selector.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/cp/cp_selector_wrapper.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/cp/crop_core.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/cp/crop_core.h
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/dimensions.inc
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/explicit_mode.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/fit.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/fit.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/fit.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/jpeg_layout.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/jpeg_layout.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/prereview.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/prereview.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/still_size.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/still_size.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-capture-clone/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-capture-clone/clone.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-capture-clone/clone.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-capture-clone/layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-playback/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-playback/dimensions.inc
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-playback/heif_auxiliary.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-playback/heif_primary.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-playback/jpeg_layout.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-playback/jpeg_layout.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-playback/layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-playback/still_size.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-playback/still_size.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/bypass-media-speed-check/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/bypass-media-speed-check/patch_media_speed_check.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/bypass-media-speed-check/reference-layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/cache_core.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/cache_core.h
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/cache_thread_fixture.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/fn-menu/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/fn-menu/creative_look_names.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/fn-menu/fn_grid_req.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/fn-menu/rename_uxc.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/gamma-endpoints/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/gamma-endpoints/cp_gamma.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/gamma-endpoints/cp_gamma_endpoints.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/gamma-endpoints/lut_gamma_endpoints.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/gamma-endpoints/reference-layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/gamma-endpoints/source-changes.patch
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/gamma-endpoints/validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/input-adapter/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/input-adapter/baseline_replay.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/input-adapter/build-verification.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/input-adapter/build.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/input-adapter/input.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/input-adapter/lut_input.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/input-adapter/reference.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/input-adapter/relocation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/input-adapter/replay.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/runtime-cleanup/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/runtime-cleanup/backend.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/runtime-cleanup/cache-build.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/runtime-cleanup/control.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/runtime-cleanup/layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/runtime-cleanup/source-changes.patch
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/shortcuts/dispatch.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/shortcuts/menu_request.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/source-manifest.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/ui-languages/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/ui-languages/build_resources.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/ui-languages/labels.inc
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/ui-languages/lut_name_text_v617.h
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/ui-languages/lut_ui_text.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/ui-languages/lut_ui_text.h
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/ui-languages/overlay.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/ui-languages/projection.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/ui-languages/reference.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/ui-languages/resources.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/ui-languages/strings.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/ui-languages/ui.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/build-plan.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/burst/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/burst/handoff.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/burst/pad.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/burst/pad.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/cp-gain/layout.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/handoff/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/handoff/handoff.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/handoff/handoff.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/handoff/handoff.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/busy_reply.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/busy_reply.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/fallback.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/gain_reader.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/gain_reader.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/gain_reader.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/handoff.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/handoff.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/handoff.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/late_start.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/late_start.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/memory.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/owner_abi.h
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/prepare.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/prepare_resource.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/reservation.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/resource.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/resource_config.h
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/resource_policy.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/sound_boot_busy.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/sound_boot_busy.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/token_reuse.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/token_reuse.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/lifecycle/token_reuse_original.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/owner/layout.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/runtime/layout.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/source-manifest.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/ui/layout.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/volume/layout.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-sounds/worker/layout.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/feature-integration/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/feature-integration/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/feature-integration/REVIEW.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/feature-integration/cp/aspect.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/feature-integration/cp/aspect_gate.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/feature-integration/cp/aspect_prepare.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/feature-integration/cp/boot_wrapper.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/feature-integration/cp/cp_capture_latch.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/feature-integration/cp/cp_crop_wrappers.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/feature-integration/cp/cp_selector.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/feature-integration/cp/cp_selector_wrapper.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/feature-integration/cp/crop_core.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/feature-integration/cp/crop_core.h
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/feature-integration/layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/feature-integration/validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/jpeg-exif-dimensions/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/jpeg-exif-dimensions/jpeg_exif.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/jpeg-exif-dimensions/jpeg_exif.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/jpeg-exif-dimensions/layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/jpeg-exif-dimensions/validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/lut-sd-read/ANALYSIS.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/lut-sd-read/INTEGRATION.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/lut-sd-read/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/lut-sd-read/apply_to_appfw.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/lut-sd-read/layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/lut-sd-read/patches/fast_scan.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/lut-sd-read/patches/import_relax.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/menu-ui-fixes/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/menu-ui-fixes/TITLE-ICONS.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/menu-ui-fixes/abi.h
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/menu-ui-fixes/layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/menu-ui-fixes/selector.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/menu-ui-fixes/selector.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/menu-ui-fixes/title-icons.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/build_hs_hd_icon_uxc.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/build_og_cp_avcam.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/build_og_mpr.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/build_og_uxc.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/designs/dmmwb4688_v1.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/designs/lcdfill_v2.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/designs/og57n880_v1.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/designs/og57n_v1.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/designs/ogfile2560_hs_s_v2.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/designs/ogfile57r300m1_v4.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/designs/ogsq880_v1.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/designs/ogsq_v3.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/designs/stored_record.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/og_av_branch.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/og_cp_branch.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/og_cp_gates.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/og_mpr_branch.S
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/open-gate/reference-layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/persistent-cache/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/persistent-cache/cache.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/persistent-cache/cache_common.h
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/persistent-cache/cache_config.h
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/persistent-cache/include/p4_json.h
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/persistent-cache/include/p4_library.h
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/persistent-cache/lut_cache.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/persistent-cache/memory.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/persistent-cache/sound_cache.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/raw-alternative-looks/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/raw-alternative-looks/layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/raw-alternative-looks/raw_list.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/raw-alternative-looks/raw_list.ld
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/shell-access/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/shell-access/ssh_log_service.sh
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/suppress-ntsc-pal-popup/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/suppress-ntsc-pal-popup/patch_ntsc_pal_popup.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/suppress-ntsc-pal-popup/reference-layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/uncropped-4k60-ff/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/uncropped-4k60-ff/build_ff_menu_uxc.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/uncropped-4k60-ff/build_ff_mpr.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/uncropped-4k60-ff/reference-layout.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/IMPLEMENTATION.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/TOOL-1.0.0.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/TOOL-1.00.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/VALIDATION.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/agent/Get-M4Agent.ps1
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/agent/MACOS.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/agent/PROMPT.zh-CN.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/agent/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/agent/USB_RECOVERY.zh-CN.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/agent/USER_PROMPT.zh-CN.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/agent/resources.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/agent/resources.template.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/agent/source/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/agent/troubleshooting/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/agent/troubleshooting/agent.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/agent/troubleshooting/connection.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/agent/troubleshooting/index.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/agent/troubleshooting/security.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/agent/troubleshooting/setup.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/agent/troubleshooting/workflow.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/images/camera-update.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/images/ready-to-update.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/images/tool-start.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/images/update-ended.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/images/usb-reconnect.png
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/patches.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/.gitignore
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/CHANGELOG.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/HISTORICAL-LICENSE.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/Launcher.cs
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/RELEASING.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/SOURCE.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/THIRD_PARTY.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/VALIDATION-1.03.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/agent_api.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/agent_coordination.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/agent_guidance.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/agent_platform.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/analysis_cache.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/connection_stop.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/data_paths.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/diagnostics.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/entry.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/integrity_lease.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/normal_identity.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/operation_session.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/p1_completion.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/product_integrity.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/product_version.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/reader_cleanup.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/reader_diagnostics.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/recovery_registry.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/app/state_io.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/assets-files.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/assets-sources.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/build.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/dependencies.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/launcher/bootstrap.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/prepare_assets.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/FAULT_MATRIX.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/OFFLINE.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/run_clean_setup.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/run_offline.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_agent_download.ps1
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_agent_entry.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_agent_launch_unit.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_agent_pnp_unit.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_agent_runtime.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_agent_unit.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_analysis_cache_unit.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_asset_export.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_assets.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_build_assets.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_byte_diff_unit.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_camera_storage_unit.ps1
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_camera_storage_unit.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_clean_setup.ps1
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_communication_snapshot.ps1
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_connection_recovery.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_connection_stop_unit.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_connection_wait_unit.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_driver_restart.ps1
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_driver_reuse.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_driver_trust.ps1
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_fault_matrix_unit.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_issue9.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_launcher_directories.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_local_failure.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_menu_continuation_unit.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_menu_seal.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_native_audit.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_new_pc_setup.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_normal_identity_unit.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_offline_runner.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_operation_session_unit.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_powershell_syntax.ps1
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_reader_cleanup_unit.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_recovery_worker_lock.ps1
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_release_build.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_restore_deadlock.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_restore_paths.ps1
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_restore_retry.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_reuse_ui.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_startup_session.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_state_io.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_state_io_unit.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_task_user_readback.ps1
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_usb_identity.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_usb_recovery.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/tests/test_writer_faults_unit.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/pyproject.toml
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/setup.bat
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/native/custom_sound_core.c
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_aspect_capture_clone.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_aspect_playback.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_awb_priority.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_custom_sound.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_custom_sound_handoff.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_custom_sound_lifecycle.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_custom_sound_policy.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_custom_sound_resources.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_fastboot_entries.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_fastboot_portable_driver.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_fastboot_release_archive.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_feature_integration.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_features.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_jpeg_exif_dimensions.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_menu_ui_fixes.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_offline_methods.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_persistent_cache.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_public_methods_20261207.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_raw_alternative_looks.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_release_version.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_runtime_cleanup.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_safety.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_sd_recovery.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_sd_recovery_connection.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_sd_recovery_public.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_sd_templates.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_video_methods_20261207.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tests/test_workflows.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/bodydata_verifykey/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/bodydata_verifykey/__init__.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/bodydata_verifykey/cli.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/bodydata_verifykey/config.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/bodydata_verifykey/elfpatch.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/bodydata_verifykey/fat12.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/bodydata_verifykey/fdat.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/bodydata_verifykey/fwparse.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/bodydata_verifykey/gui.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/bodydata_verifykey/keys.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/bodydata_verifykey/pipeline.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/bodydata_verifykey/squash.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/bodydata_verifykey/tarutil.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/bodydata_verifykey/ufu.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/bodydata_verifykey/verify.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/build_custom_sound_native.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/build_fastboot_portable.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/build_fastboot_release.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/build_persistent_cache.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/build_sound_handoff.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/build_sound_lifecycle.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/check_public_tree.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/disable_lut_ram_diagnostics.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/import_local_resources.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/prepare_current_sound_sources.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/prepare_fastboot_resources.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/register_resources.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/replay_lens_af_flow.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/test_custom_lut_cache.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/tools/verify_sd_package.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/.gitignore
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/AGENTS.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/DATASETS.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/DATASETS.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/MODEL.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/MODEL.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/README.en.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/README.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/assets-manifest.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/charts/manifest.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/prepare_sony.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/requirements.txt
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/run.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source-manifest.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/__pycache__/camera_model.cpython-312.pyc
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/__pycache__/cc1_effective.cpython-312.pyc
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/__pycache__/edit_bridge.cpython-312.pyc
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/__pycache__/effective_native.cpython-312.pyc
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/__pycache__/grid_base.cpython-312.pyc
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/__pycache__/grid_math.cpython-312.pyc
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/__pycache__/host_grid.cpython-312.pyc
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/__pycache__/look_v2.cpython-312.pyc
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/__pycache__/native_codec.cpython-312.pyc
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/__pycache__/native_frontend.cpython-312.pyc
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/__pycache__/pixel_bridge.cpython-312.pyc
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/__pycache__/response_network.cpython-312.pyc
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/__pycache__/support.cpython-312.pyc
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/bridge_network.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py.pre-linux-patch.bak
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/cc1_effective.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/chart_target.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/color_delta.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/color_math.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/cuda_pixels.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/edit_bridge.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/effective_native.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/evaluation.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/fit_grid.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/frozen_table.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/grid_base.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/grid_math.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/host_grid.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/integer_search.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/look_v2.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/m4_pixels.cu
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_codec.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_family.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/photo_profiles.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/pixel_bridge.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/response_network.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/spatial_native.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/support.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/torch_color.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/tests/test_chart_target.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/tests/test_math.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/SONY_LOOK_BRIDGE_LICENSE
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/arw_looks.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/arw_raw.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/build_color_table.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/decode_780f.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/decoder_params.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/develop_settings.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/edit_binary.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/fused_rust.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/metal_dro.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/metal_geo.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/metal_itp.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/metal_look.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/metal_rawnr.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/metal_sscs.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_decode.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_detail.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_dro.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_effect.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_export.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_frontend.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_itp.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_lens.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_look.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_marble.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_rawnr.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_render.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_shade.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_sscs.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_tonecurve.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_ycc.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sony_ycc_stages.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/sr2.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/sonylook/table_cache.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/third_party/source-manifest.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/validation.json
+========== CAMERA MODEL ==========
+"""Frozen M4 forward model: explicit native frontend, bridge and signed7 NN.
 
-========== VALIDATION / METRIC FILES ==========
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/03-fl2-fl3/raw-alternative-looks-validation.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/03-fl2-fl3/color-validation-20261017.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/00-sd-recovery/validation.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/09-shell-access/validation.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/methods/10-awb-priority/validation.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/VALIDATION.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/no-fastboot-install/software/VALIDATION-1.03.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/jpeg-exif-dimensions/validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/aspect-autoreview/validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/custom-lut/gamma-endpoints/validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/native/feature-integration/validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/color_delta.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/custom-sound-menu-resources-validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/validation.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-validation-results-20261017.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-raw-lossless-validation-20261017.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/sd-colour-preservation-validation-20261018.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-code-validation-20261017.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/features-validation-results.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/validation-results.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/custom-sounds-validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/features-validation.md
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/colour_metrics.py
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/data/metrics.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/data/capture_validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/docs/fl23-colour-comparison-20261018/data/method_validation.json
-/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/.git/hooks/sendemail-validate.sample
-/Users/sinhlv/M4-Film-Lab/workspace/A7m4-Film-Lab/.git/hooks/sendemail-validate.sample
+The trained camera response is fixed. Optimizers change native JSON parameters.
+This implementation does not require a running Sony application or a camera.
+"""
+from pathlib import Path
+import ctypes as C
+import hashlib
+import os
+import sys
+import numpy as np
+import torch
+import support as w
+import pixel_bridge
+from response_network import Response
 
-========== DATASET DIRECTORIES ==========
-/Users/sinhlv/M4-Film-Lab/assets/M4-training-assets
-/Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/charts
-/Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/models
-/Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/models/bridge
-/Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime
-/Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/table-cache
-/Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook
-/Users/sinhlv/M4-Film-Lab/assets/M4-training-assets/_runtime/sonylook/__pycache__
+torch.set_num_threads(1)
+torch.backends.cuda.matmul.allow_tf32 = False
+
+
+class CameraModel:
+    def __init__(self, assets, sony_edit=None, srsettings=None, device='cuda'):
+        self.assets = Path(assets).resolve()
+        self.device = device
+        self.path = self.assets / 'models/forward_model.json'
+        contract = w.read(self.path)
+        if contract.get('schema') != 'm4-camera-forward/2' or contract.get('backend') != 'edit-explicit':
+            raise ValueError('Expected the supplied explicit M4 model')
+        supplied = {'external:sony-edit': sony_edit or os.environ.get('SONY_EDIT_BINARY'),
+                    'external:srsettings': srsettings or os.environ.get('M4_SRSETTINGS')}
+        for key, row in contract['sources'].items():
+            path = row['path']
+            if path.startswith('external:'):
+                if not supplied[path]:
+                    raise FileNotFoundError('Supply local file for ' + path)
+                row['path'] = str(Path(supplied[path]).resolve())
+            elif path.startswith('code:'):
+                row['path'] = str((w.HERE / path[5:]).resolve())
+            else:
+                row['path'] = str((self.path.parent / path).resolve())
+            w.checked(row)
+        self.contract = contract
+        self.bridge_path = Path(contract['sources']['camera_bridge']['path'])
+        bridge = w.read(self.bridge_path)
+        for row in bridge['sources'].values():
+            row['path'] = str((self.bridge_path.parent / row['path']).resolve())
+            w.checked(row)
+        sources = bridge['sources']
+        self.anchor = w.fmt.parse(Path(sources['anchor_native']['path']).read_bytes())
+        self.calibration = w.read(sources['color_bridge']['path'])
+        self.grid_model = w.read(sources['grid_response']['path'])['model']
+        self.anchor_grid = np.asarray(self.anchor['parameters']['grid']['photo']).reshape(3,5,9,9)
+        checkpoint = torch.load(contract['sources']['grid_weights']['path'], map_location='cpu', weights_only=True)
+        self.response = Response(checkpoint['seed'], checkpoint['width'])
+        self.response.load_state_dict(checkpoint['state'])
+        self.response.to(device).eval().requires_grad_(False)
+        self.identity = self.configure()
+
+    def configure(self):
+        manifest = w.read(self.contract['sources']['upstream_manifest']['path'])
+        upstream = w.HERE.parent / 'third_party'
+        # Patch Windows libm paths in a writable per-run copy, retaining MIT source.
+        runtime = Path(os.environ.get('M4_TRAINING_CACHE', self.assets/'_runtime')) / 'sonylook'
+        runtime.mkdir(parents=True, exist_ok=True)
+        patched = []
+        for row in manifest['files']:
+            source = upstream / row['path']
+            w.checked(dict(row, path=str(source)))
+            text = source.read_text('utf8')
+            if os.name == 'nt' and '/usr/lib/libSystem.B.dylib' in text:
+                text = text.replace('/usr/lib/libSystem.B.dylib', 'ucrtbase.dll')
+                patched.append(row['path'])
+            elif sys.platform.startswith('linux') and '/usr/lib/libSystem.B.dylib' in text:
+                text = text.replace('/usr/lib/libSystem.B.dylib', 'libm.so.6')
+                patched.append(row['path'])
+            target = runtime / source.name
+            if not target.exists() or target.read_text('utf8') != text:
+                target.write_text(text, encoding='utf8', newline='\n')
+        os.environ['SONY_EDIT_BINARY'] = self.contract['sources']['edit_constants']['path']
+        os.environ['SONY_EDIT_RESOURCES'] = str(Path(self.contract['sources']['srsettings']['path']).parent)
+        os.environ['SONYLOOK_CACHE_DIR'] = str(runtime.parent/'table-cache')
+        sys.path.insert(0, str(runtime))
+        w.raw_module()
+        import edit_binary
+        actual = hashlib.sha256(edit_binary.arm64_slice()).hexdigest()
+        if actual != self.contract['edit_arm64_sha256']:
+            raise ValueError('Unsupported Edit ARM64 slice')
+        return dict(upstream_commit=manifest['commit'], edit_arm64_sha256=actual,
+                    model_math_contract=self.contract['original_math_contract_sha256'],
+                    platform_patches=patched, running_Sony_process=False, camera_access=False)
+
+    def forward(self, rgb, grid):
+        """Differentiable post-native operator; RGB in 0..255, grid in native units."""
+        rgb = torch.as_tensor(rgb, dtype=torch.float64, device=self.device)
+        zero = torch.zeros((3,5,9,9), dtype=rgb.dtype, device=rgb.device)
+        base = pixel_bridge.torch_transform(rgb, zero, self.grid_model, self.calibration,
+                                           self.anchor_grid).to(torch.float32)
+        grid = torch.as_tensor(grid, dtype=torch.float32, device=rgb.device).reshape(1,3,5,9,9)
+        return self.response(base[None], grid)[0][0]
+
+    def bake(self, native, size=129):
+        """The formal table keeps the established node order and 32768 chunk size."""
+        grid = np.asarray(native['parameters']['grid']['photo']).reshape(3,5,9,9)
+        axis = np.linspace(0,255,size)
+        samples = np.stack(np.meshgrid(axis,axis,axis,indexing='ij'),-1).reshape(-1,3)
+        table = np.empty_like(samples)
+        with torch.no_grad():
+            for start in range(0,len(samples),32768):
+                table[start:start+32768] = self.forward(samples[start:start+32768],grid).cpu().numpy()
+        return table.reshape(size,size,size,3)
+
+    def sample(self, native16, table):
+        """Formal RGB16 output. CPU and the retained CUDA kernel use float64."""
+        values = np.ascontiguousarray(native16,dtype='<u2').reshape(-1,3)
+        if self.device.startswith('cuda'):
+            import cuda_pixels
+            if cuda_pixels.compiler_path() is None:
+                raise RuntimeError('Formal CUDA RGB16 replay requires CUDA Toolkit/NVRTC; use --device cpu otherwise')
+            runtime = cuda_pixels.runtime()
+            out = np.empty_like(values)
+            with runtime.buffers() as alloc:
+                args = [alloc(values),alloc(size=out.nbytes),C.c_int(len(values)),C.c_int(len(table)),
+                        alloc(np.asarray(table,np.float64))]
+                runtime.launch('render_color',len(values),args)
+                runtime.check(runtime.driver.cuMemcpyDtoH_v2(out.ctypes.data,args[1],out.nbytes))
+            return out
+        pos=values.astype(np.float64)*(len(table)-1)/65535
+        low=np.minimum(pos.astype(int),len(table)-2); fraction=pos-low
+        out=np.zeros(values.shape,np.float64)
+        for corner in np.ndindex(2,2,2):
+            c=np.asarray(corner); at=low+c
+            weight=np.prod(np.where(c,fraction,1-fraction),axis=1)
+            out+=weight[:,None]*table[at[:,0],at[:,1],at[:,2]]
+        return np.rint(np.clip(out,0,255)*257).astype(np.uint16)
+
+    def chart_native(self, native):
+        """Actual Sony ARW CFA-derived interiors; design RGB is never the input."""
+        dataset=w.read(self.assets/'charts/dataset.json')
+        raw=self.assets/dataset['raw_files']['arw']['path']
+        w.checked(dict(dataset['raw_files']['arw'],path=str(raw)))
+        inputs=np.load(self.assets/'charts/sony_input.npz',allow_pickle=False)
+        import native_frontend as E
+        import sony_render as R
+        with E.selected_record(raw,native,'endpoint0-legacy','fixed'):
+            look=R.Look('Standard',R.load_looks(str(raw)),fade=0,use_rust=False)
+            result=look.render(inputs['front'][:,None,:],pointwise=True,
+                               sscs=dataset['captured_context']['sscs'],strip=0)[:,0]
+        return result.astype(np.uint16)<<2
+
+    def check_defaults(self,native):
+        if native['defaults'] != self.anchor['defaults']:
+            raise ValueError('This model requires the calibrated menu defaults; independent slider mapping is not qualified')
+
+========== EVALUATION ==========
+"""Exact paired-colour scoring, neutral/shadow diagnostics and RGB histograms."""
+import numpy as np
+from color_math import lab
+from color_delta import delta_e_2000
+
+
+def metrics(prediction16, target, kinds=None):
+    rgb=np.asarray(prediction16,dtype=float)/65535
+    target=np.asarray(target,dtype=float)
+    if rgb.shape!=target.shape:
+        raise ValueError('Prediction and target sampling do not match')
+    pl,tl=lab(rgb),lab(target)
+    de=delta_e_2000(pl,tl)
+    def score(mask):
+        x=de[mask]
+        if not len(x):return None
+        return dict(count=len(x),mean=float(x.mean()),p95=float(np.percentile(x,95)),maximum=float(x.max()),
+                    RGB_RMSE_255=float(np.sqrt(np.mean(((rgb[mask]-target[mask])*255)**2))))
+    result=dict(all=score(np.ones(len(de),bool)),
+                shadow=score((tl[:,0]>=5)&(tl[:,0]<=35)),
+                rgb_histogram=dict(bins=256,prediction=[np.histogram(rgb[:,i],np.linspace(0,1,257))[0].tolist()for i in range(3)],
+                                   target=[np.histogram(target[:,i],np.linspace(0,1,257))[0].tolist()for i in range(3)]),
+                error_unit='CIEDE2000, sRGB D65 Lab; RGB RMSE in 0..255',
+                physical_camera_test=False)
+    if kinds is not None:
+        result['categories']={str(k):score(kinds==k) for k in np.unique(kinds)}
+        gray=kinds=='gray'
+        result['neutral'] = dict(predicted_Lab=pl[gray].tolist(),target_Lab=tl[gray].tolist(),
+                                target_L5_to35=score(gray&(tl[:,0]>=5)&(tl[:,0]<=35)))
+        from colorsys import rgb_to_hsv
+        ph=np.asarray([rgb_to_hsv(*v)for v in rgb]);th=np.asarray([rgb_to_hsv(*v)for v in target])
+        stable=(np.hypot(pl[:,1],pl[:,2])>=5)&(np.hypot(tl[:,1],tl[:,2])>=5)&(ph[:,1]>=.1)&(th[:,1]>=.1)&(pl[:,0]>=5)&(tl[:,0]>=5)
+        angle=(ph[:,0]-th[:,0])*360
+        angle=(angle+180)%360-180
+        result['hue']=dict(valid_count=int(stable.sum()),mean_absolute_degrees=float(np.abs(angle[stable]).mean())if stable.any()else None,
+                           signed_degrees=angle.tolist(),valid=stable.tolist(),
+                           meaning='Predicted hue minus paired target hue; low-chroma/black points masked explicitly')
+    return result,de
+
+
+def protects(candidate, baseline, epsilon=1e-4):
+    """One fixed colour floor; tolerance does not accumulate across search steps."""
+    candidate,baseline=map(np.asarray,(candidate,baseline))
+    return bool(np.all(candidate<=baseline+epsilon))
+
+
+def chart_qualification(candidate, baseline, policy='per-colour', epsilon=1e-4):
+    """Score the chart and expose local trade-offs for an aggregate fit."""
+    candidate, baseline = map(np.asarray, (candidate, baseline))
+    per_colour = protects(candidate, baseline, epsilon)
+    mean_improved = bool(candidate.mean() < baseline.mean())
+    p95_protected = bool(np.percentile(candidate, 95) <= np.percentile(baseline, 95) + epsilon)
+    if policy == 'per-colour':
+        qualified = mean_improved and per_colour
+    elif policy == 'aggregate':
+        qualified = mean_improved and p95_protected
+    else:
+        raise ValueError('Unknown chart qualification policy: ' + policy)
+    regression = candidate - baseline
+    return dict(qualification=policy, chart_candidate_qualified=qualified,
+                per_colour_guard=per_colour, p95_guard=p95_protected, epsilon=epsilon,
+                regressed_colour_count=int(np.count_nonzero(regression > epsilon)),
+                maximum_colour_regression=float(max(0.0, regression.max())))
+
+========== COLOR MATH ==========
+import numpy as np
+
+def lab(rgb):
+    linear=np.where(rgb<=.04045,rgb/12.92,((rgb+.055)/1.055)**2.4)
+    xyz=linear@np.array([[.4124564,.3575761,.1804375],[.2126729,.7151522,.0721750],[.0193339,.1191920,.9503041]]).T
+    v=xyz/np.array([.95047,1.,1.08883]);d=6/29
+    f=np.where(v>d**3,np.cbrt(v),v/(3*d*d)+4/29)
+    return np.stack([116*f[...,1]-16,500*(f[...,0]-f[...,1]),200*(f[...,1]-f[...,2])],axis=-1)
+
+========== DATASET MANIFEST ==========
+{
+  "schema": "m4-training-assets/1",
+  "files": [
+    {
+      "path": "models/bridge/anchor.json",
+      "bytes": 23698,
+      "sha256": "0ace626d1dc69876ac297e60a195151261b73830a50e775a67e787391f360ee0"
+    },
+    {
+      "path": "models/bridge/color_bridge.json",
+      "bytes": 238528,
+      "sha256": "9eec925b60f4c144c5b889ae24cffda776694827cc9de000a503e783e00cf300"
+    },
+    {
+      "path": "models/bridge/forward_model.json",
+      "bytes": 802,
+      "sha256": "db0e75d5dc07ca3427cd27af3fa518f5512c77c0849ed47650959d2f27bb7c6d"
+    },
+    {
+      "path": "models/bridge/grid_response.json",
+      "bytes": 94795,
+      "sha256": "0a81e40ae21474ceab1c8ba7974d053963a8f56e18e0ec84e33a86f1d5dad047"
+    },
+    {
+      "path": "models/forward_model.json",
+      "bytes": 2108,
+      "sha256": "0aa72749b2835e16a5eb537656b7eccf377ea7933e1682cb43663fc2baa40578"
+    },
+    {
+      "path": "models/grid_response.pt",
+      "bytes": 47993,
+      "sha256": "5ee40982e75a42ebd5acd201d6a239208d5d00fb28486b1aad026ed3cee6cf2f"
+    },
+    {
+      "path": "charts/dataset.json",
+      "bytes": 7202,
+      "sha256": "e89298a72782531de3f770fc1655db3c131a99438d5262d14be78a1fe7b8802d"
+    },
+    {
+      "path": "charts/design_pairs.npz",
+      "bytes": 5907687,
+      "sha256": "ff89b472e8a71686bd4ff3d2e3e3fcb1886841a0e39ede91a1878df13310eb53"
+    },
+    {
+      "path": "charts/fuji_targets.npz",
+      "bytes": 17412468,
+      "sha256": "01715e41a49ea2de42c3e0f1b84766ace83e8a6f27dccd58c344bc934501930b"
+    },
+    {
+      "path": "charts/GFX100SII-v4.5-100MP-5300K.RAF",
+      "bytes": 210977920,
+      "sha256": "fd31efd39ed671e39891984ee0f9c56933599d52764a77138c905166cbb8dcda"
+    },
+    {
+      "path": "charts/SONY-v4.5-100MP-5300K.ARW",
+      "bytes": 101487354,
+      "sha256": "45455a7c46d7aa2454e73a67c32b01a29a13739d203e54ed24592a451fd48bd6"
+    },
+    {
+      "path": "charts/SONY-v4.5-100MP-5300K.DNG",
+      "bytes": 203514816,
+      "sha256": "0b9ea8efa0c67f7584409473d959da04716ae469441661955a8a30ab934026b1"
+    },
+    {
+      "path": "charts/sony_input.npz",
+      "bytes": 3567692,
+      "sha256": "f4bf962c2a142d23e64a6b0886325b5f7779336c13fa191b4353c47fb2134f7d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1127,
+      "sha256": "f09b473bd3354c24d6bae6e694580f4eed2552881a3590c644fcfe30fe3d7753"
+    }
+  ],
+  "bytes": 543284190,
+  "source_repository": "https://github.com/Erlla/sony-a7m4-custom-firmware",
+  "source_required": "training/",
+  "private_camera_photographs": false,
+  "Sony_binaries_or_constants_included": false,
+  "finished_look_pack_included": false,
+  "model_frozen": true,
+  "chart_ARW_SHA256": "45455a7c46d7aa2454e73a67c32b01a29a13739d203e54ed24592a451fd48bd6",
+  "asset_archive": {
+    "path": "M4-LUT-training-assets.zip",
+    "bytes": 65783035,
+    "sha256": "90f077b92f2f7228c545e31c6cf35d66ed7dfba8da543e2694931bd2103b74a4"
+  }
+}
+
+========== MODEL MANIFEST ==========
+{
+  "schema": "m4-camera-forward/2",
+  "backend": "edit-explicit",
+  "model_version": "M4 explicit native frontend + frozen V4 bridge + measured signed7 response",
+  "edit_arm64_sha256": "c250f466835c5380d244de33a6824e9930fe3f250ce9b1d948d5e379cc4c8133",
+  "sources": {
+    "camera_bridge": {
+      "path": "bridge/forward_model.json",
+      "bytes": 802,
+      "sha256": "db0e75d5dc07ca3427cd27af3fa518f5512c77c0849ed47650959d2f27bb7c6d"
+    },
+    "grid_weights": {
+      "path": "grid_response.pt",
+      "bytes": 47993,
+      "sha256": "5ee40982e75a42ebd5acd201d6a239208d5d00fb28486b1aad026ed3cee6cf2f"
+    },
+    "grid_implementation": {
+      "path": "code:response_network.py",
+      "bytes": 2034,
+      "sha256": "5cfa723addf7f4fec2b828d3cd94f6375ba2b691da23c9fbb44a049568c8b75d"
+    },
+    "upstream_manifest": {
+      "path": "code:../third_party/source-manifest.json",
+      "bytes": 5572,
+      "sha256": "48406397d762ee5ed8772c8addbfad4edd1efd363f1d3d5cdb4ca571a9ea92a2"
+    },
+    "edit_constants": {
+      "path": "external:sony-edit",
+      "bytes": 7279952,
+      "sha256": "43ae5e1cb4bc18a52183b430e02b16a4506b89a907a6fd0feed359fa85a82ce9"
+    },
+    "srsettings": {
+      "path": "external:srsettings",
+      "bytes": 89048,
+      "sha256": "ef1dd637b6656dc895246265bd311fbc63b0e95f7b50005ceb61c19d472d9aba"
+    }
+  },
+  "qualification": {
+    "engineering_assumption": "Fixed look camera JPEG and Sony Edit share the relevant color algorithm",
+    "candidate_only": true,
+    "full_BIONZ_bit_exact": false,
+    "independent_scene_validated": false,
+    "original_validated_default_retained": true,
+    "grid_stage": "Empirical M4, not identified with software 3DLut",
+    "context": "photo Gamma6; endpoint0 legacy or separately admitted effective fixed endpoints; captured WB weights",
+    "explicit_lens_correction": false,
+    "explicit_rawnr_DRO_marble": false
+  },
+  "original_math_contract_sha256": "4e516ebced9075eba9a4a69a89f410606abb87434077c4ac8986ca0690968e6d",
+  "transport": "Relative asset paths, code: relative to training/source, external: locally supplied Sony files"
+}
+
+========== VALIDATION ENTRY POINTS ==========
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/run.py:23:    targets.add_argument('--target-tiff',type=Path,help='User-exported RGB16 sRGB dense chart')
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/run.py:61:            from chart_target import load_tiff
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/run.py:63:                target,target_info=load_tiff(args.target_tiff,dataset,assume_srgb=args.assume_srgb)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/run.py:88:                      seconds_total=time.monotonic()-started,physical_camera_test=False)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/run.py:110:                          physical_camera_test=False),ensure_ascii=False))
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/native_frontend.py:95:                pixel_domain='Sony RGB14 shifted left2 into RGB16', lens_correction=False,
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/evaluation.py:24:                physical_camera_test=False)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:113:        """Formal RGB16 output. CPU and the retained CUDA kernel use float64."""
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/camera_model.py:118:                raise RuntimeError('Formal CUDA RGB16 replay requires CUDA Toolkit/NVRTC; use --device cpu otherwise')
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/chart_target.py:1:"""Read a user-exported RGB16 sRGB chart in the model's tile order."""
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/chart_target.py:11:def load_tiff(path, dataset, *, assume_srgb=False):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/source/fit_grid.py:101:                physical_camera_test=False,candidate=w.pin(destination))
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/tests/test_chart_target.py:12:from chart_target import load_tiff
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/tests/test_chart_target.py:38:    def test_row_order_and_rgb16_precision_in_plain_zip_and_lzw_exports(self):
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/tests/test_chart_target.py:42:                actual, info = load_tiff(self.path, self.dataset)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/tests/test_chart_target.py:49:            load_tiff(self.path, self.dataset)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/tests/test_chart_target.py:50:        actual, info = load_tiff(self.path, self.dataset, assume_srgb=True)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/tests/test_chart_target.py:61:                    load_tiff(self.path, self.dataset)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/tests/test_chart_target.py:67:            load_tiff(self.path, self.dataset, assume_srgb=True)
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/charts/manifest.json:212:  "physical_camera_validation": false,
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/validation.json:19:      "max_RGB16_error": 0
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/validation.json:32:      "case": "CPU_and_formal_CUDA_RGB16",
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/validation.json:49:  "CUDA_RGB16_kernel_checked": true,
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/validation.json:51:  "physical_camera": false,
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/validation.json:68:    "physical_camera": false,
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/validation.json:95:    "historical_CPU_vs_current_CUDA_max_RGB16_difference": 1,
+/Users/sinhlv/M4-Film-Lab/workspace/sony-a7m4-custom-firmware/training/validation.json:100:    "physical_camera_test": false,
